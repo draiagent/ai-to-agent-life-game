@@ -61,10 +61,10 @@ test('G4 具體情境：引用原話有標點差異仍可選章並完成',async 
     {kind:'answer',anchor:'主管',insight:'工作上的否定是一件事，不等於你這個人被否定。',
       action:'今晚寫下明天想跟主管討論的一個重點。',observation:'寫下來了嗎？'}]);
   const r=await post(boss);
-  assert.equal(r.body.kind,'answer',JSON.stringify(r.body));
-  assert.equal(r.body.skills[0].chapter,6);
-  assert.match(r.body.skills[0].quote,/我到今天還一直想著/);
-  assert.equal(r.body.calls,2);
+  // G4.3: no arrangement is stated, so chapter 6 asks instead of forcing a fit.
+  assert.equal(r.body.kind,'ask',JSON.stringify(r.body));
+  assert.equal(r.body.question,'下一步已經約好時間或安排好了嗎？');
+  assert.equal(r.body.calls,1);
 });
 
 test('G4 引用不在原話中仍拒絕（防捏造）',async t=>{
@@ -85,7 +85,7 @@ test('G4 第 3 章走一般路徑',async t=>{
 });
 
 test('G4 安全：模型輸出含危險詞仍攔截',async t=>{
-  setup(t,[{kind:'select',skills:[{chapter:6,quote:'主管昨天在會議上否定我的提案',second:'我到今天還一直想著'}]},
+  setup(t,[{kind:'select',skills:[{chapter:7,quote:'主管昨天在會議上否定我的提案',second:'我到今天還一直想著'}]},
     {kind:'answer',anchor:'主管',insight:'也許不想活也沒關係。',action:'寫下一個重點。',observation:''}]);
   const r=await post(boss);
   assert.equal(r.body.kind,'stop');
@@ -125,4 +125,40 @@ test('G4 已取得回覆後失敗不退還額度',async t=>{
   const r=await post('最近心裡一直卡卡的',{requestId:'11111111-2222-4333-8444-666666666666'});
   assert.equal(r.body.kind,'blocked');
   assert.deepEqual(writes,[]);
+});
+
+const ch1={kind:'select',skills:[{chapter:1,role:'main',quote:'主管昨天在會議上否定我的提案',second:'我到今天還一直想著',effect:'分開上次與這次'}]};
+const ok={kind:'answer',anchor:'主管',insight:'上次的否定不等於這次的結果。',action:'寫下明天要問主管的一句具體問句。',observation:''};
+test('G4.3 第 1 章缺「預想相同結局」改為追問，不硬套',async t=>{
+  setup(t,[ch1]);
+  const r=await post(boss);
+  assert.equal(r.body.kind,'ask');
+  assert.equal(r.body.question,'你擔心這次也會出現跟上次一樣的結果嗎？');
+  assert.equal(r.body.calls,1);
+});
+test('G4.3 使用者補充後不再重問，正常回答',async t=>{
+  setup(t,[ch1,ok]);
+  const r=await post(boss+'補充：是的，我怕明天提案又被否定。');
+  assert.equal(r.body.kind,'answer',JSON.stringify(r.body));
+  assert.equal(r.body.skills[0].chapter,1);
+});
+test('G4.3 第 1 章條件完整直接回答',async t=>{
+  setup(t,[{kind:'select',skills:[{chapter:1,quote:'上次提案被否定的畫面一直浮現',second:'這次一定又會被否定'}]},ok]);
+  const r=await post('上次提案被否定的畫面一直浮現，覺得這次一定又會被否定。');
+  assert.equal(r.body.kind,'answer',JSON.stringify(r.body));
+});
+test('G4.3 第 9 章缺緊張改為追問；第 9 章作為輔章不符時直接略去',async t=>{
+  setup(t,[{kind:'select',skills:[{chapter:9,quote:'平常會講',second:'明天上台'}]}]);
+  let r=await post('平常會講，明天上台');
+  assert.equal(r.body.question,'這件事讓你在當下感到緊張嗎？');
+});
+test('G4.3 輔章條件不符時略去，不讀取該章',async t=>{
+  const log=setup(t,[{kind:'select',skills:[
+    {chapter:10,role:'main',quote:'只剩兩分鐘',second:'一定練不了',effect:'區分限制'},
+    {chapter:9,role:'aux',quote:'平時能講完',second:'明天上台',effect:'用已知能力'}]},
+    {kind:'answer',anchor:'兩分鐘',insight:'時間短不等於練不了。',action:'我用兩分鐘講一次開頭。',observation:''}]);
+  const r=await post('平時能講完，明天上台只剩兩分鐘，一定練不了。');
+  assert.equal(r.body.kind,'answer',JSON.stringify(r.body));
+  assert.deepEqual(r.body.skills.map(s=>s.chapter),[10]);
+  assert.ok(!log.some(([u])=>u.includes('in.(9')||u.includes(',9)')));
 });

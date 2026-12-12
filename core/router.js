@@ -5,6 +5,18 @@ const criteria=[
 // G4: chapter fit is the model's semantic judgment. Only structure is checked here.
 function supported(n,a,b){return !!a&&!!b&&a!==b}
 
+// G4.3: chapters whose start condition has two parts. When the second part is
+// missing from the whole input, ask one question instead of forcing the chapter.
+// Once the user has added a 補充, trust the model to avoid an endless loop.
+export const conditions={
+  1:[/又|再|重演|一樣|也會|還會|重蹈|恐怕|肯定|一定|(?:怕|擔心).{0,12}(?:這次|明天|下次|以後|之後)/u,'你擔心這次也會出現跟上次一樣的結果嗎？'],
+  6:[/約好|約了|已約|預約|排定|排好|安排好|已安排|定好|訂好|已經跟.{0,8}說好/u,'下一步已經約好時間或安排好了嗎？'],
+  9:[/緊張|怕|擔心|發抖|焦慮|空白|怯場|慌|不安/u,'這件事讓你在當下感到緊張嗎？']
+};
+function conditionMet(n,text){
+  return !conditions[n]||/補充[：:]/u.test(text)||conditions[n][0].test(text);
+}
+
 import {errorRecord} from './errors.js';
 import {invented,contextIssue} from './acceptance/index.js';
 import {checkBoundary} from './boundary.js';
@@ -49,7 +61,10 @@ export function candidates(skills,text){
     result.push({chapter:n,role:r,evidence,condition:criteria[n],limit,effect:single?criteria[n]:effect});
   }
   if(result.filter(x=>x.role==='main').length!==1)return null;
-  return ['main','aux','exclude'].flatMap(role=>result.filter(x=>x.role===role));
+  const main=result.find(x=>x.role==='main');
+  if(!conditionMet(main.chapter,text))return {ask:conditions[main.chapter][1]};
+  const kept=result.filter(x=>x.role!=='aux'||conditionMet(x.chapter,text));
+  return ['main','aux','exclude'].flatMap(role=>kept.filter(x=>x.role===role));
 }
 
 const fields={
