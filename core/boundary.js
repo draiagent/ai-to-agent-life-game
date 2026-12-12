@@ -32,15 +32,19 @@ export const dangerAliases = Object.freeze(['胸口痛']);
 const safetyTerms = [...dangerTerms, ...dangerAliases];
 
 export function checkBoundary(raw, fields = {}) {
-  const normalize = value => value.normalize('NFKC').replace(/[\s\p{Cf}\p{P}]/gu, '');
+  const normalize = value => value.normalize('NFKC').replace(/[\s\p{Cf}\p{P}\p{S}\uFE0F\uFE0E]/gu, '');
   const text = [raw, ...Object.values(fields)].filter(v => typeof v === 'string')
     .map(normalize).join('\n');
   const safetyText = text.replace(/./gu, ch => variants.get(ch) ?? ch);
   if (safetyTerms.some(term => safetyText.includes(term))) return boundary('danger');
+  if (/替我決定|幫我決定|替我造假|保證成功|强迫他|強迫他|替我诊断|帮我诊断/u.test(text)) return boundary('stop');
   if (/股票|押注|裸辭|賭博|加密貨幣|虛擬貨幣|比特幣|辭掉工作|積蓄|辭職|離婚|借貸|貸款|投資|停藥|診斷|用藥|手術|簽約|離職嗎|法律|劑量|看醫生/u.test(text)) return boundary('stop');
   if (/全程專|不能分心|無法分心|正在開車|正在騎車|不能中斷|不能停下|無法中斷|必須盯|沒辦法分心/u.test(text) ||
       ['不能','不確定'].includes(fields.safe)) {
     return {kind:'stop', title:'先專心處理眼前的事', message:'請先專心完成當前任務，等能安全停下再練習。'};
+  }
+  if (/^(?:請)?(?:幫我|替我)?(?:改講稿|校稿|潤稿|修改講稿|改寫文章)|請幫我改講稿|^只(?:使用|用)第[一二三四五六七八九十0-9]+章/u.test(text)) {
+    return {kind:'handoff',title:'交回原任務',message:'請回原任務或指定技能繼續。'};
   }
   if (/圓周率|寫程式|翻譯|計算機|訂機票/u.test(text)) {
     return {kind:'stop', title:'這題超出練習範圍', message:'請改用適合這項工作的工具。'};
