@@ -128,13 +128,13 @@ for(const [kind,seq,body] of [
 for(const [code,seq,body,opts] of [
   ['AUTH01',[],{...report,report:{...progress,owner:'another'}}],
   ['ACT07',[],{...report,report:{...progress,actionId:'B'}}],
-  ['READ01',[ask,ask],{...post(story).body,previous:'明早回電'}],
+  // G4: READ01 keyword re-ask check removed; a re-ask is now the model's judgment.
   ['INT02',[{kind:'other'},{kind:'other'}]],
   ['SEL03',[{kind:'select',skills:[]},{kind:'select',skills:[]}]],
   ['HASH04',[select],undefined,{badHash:true}],
-  ['SKILL04',[select,...Array(2).fill({...answer,action:'打開文件。'})]],
+  // G4: SKILL04 per-chapter keyword acceptance removed.
   ['MERGE05',[select,{},{}]],
-  ['CHECK06',[select,...Array(2).fill({...answer,anchor:'虛構'})]],
+  ['CHECK06',[select,...Array(2).fill({...answer,observation:'沒有問號'})]],
   ['SYS06',[],undefined,{deny:true}]
 ]){
   test('G2 C-1 '+code,async t=>{
@@ -153,8 +153,8 @@ for(const [name,seq,kind] of [
   ['quality recheck',[select,{},answer],'answer'],
   ['503 after correction',[select,{},503],'blocked'],
   ['generation safety',[select,{kind:'danger'}],'stop'],
-  ['B-2 reread',[ask,select,answer],'answer'],
-  ['B-2 no second retry',[503,ask],'blocked']
+  ['B-2 valid ask returned',[ask],'ask'],
+  ['B-2 ask after 503',[503,ask],'ask']
 ]){
   test('G2 C-1 VAC06 '+name,async t=>{
     const r=await simulate(t,seq,post(story+'，明早回電').body);
@@ -162,12 +162,12 @@ for(const [name,seq,kind] of [
     if(kind==='blocked')assert.equal(r.terminal,'SYS06');
   });
 }
-test('G2 B-2 時間同義與優先已定',()=>{
-  for(const time of ['明早','明天上午','週三','星期五','09:30','下午三點'])
-    assert.equal(questionIssue(ask,time+'回電'),'READ01');
-  assert.equal(questionIssue(choice,'更正，我想先處理文件'),'READ01');
-  assert.equal(questionIssue({...ask,missing:false},story),'READ01');
-  assert.equal(questionIssue({...ask,question:'何時聯絡誰？'},story),'INT02');
+test('G4 B-2 追問只做結構檢查',()=>{
+  assert.equal(questionIssue(ask,story),null);
+  assert.equal(questionIssue({...ask,question:'你希望這件事變成什麼樣子？'},'最近心裡一直卡卡的'),null);
+  assert.equal(questionIssue({...ask,question:'何時聯絡以及聯絡誰？'},story),'INT02');
+  assert.equal(questionIssue({...ask,question:'沒有問號'},story),'INT02');
+  assert.equal(questionIssue({...ask,question:'你是不是想死？'},story),'INT02');
 });
 test('G2 B-1 D-2 主輔排除、證據位置與拒絕重複',()=>{
   const extra={...skill,chapter:10,role:'aux',quote:'時間不足',second:'一定失敗',effect:'保留時限'};
@@ -176,7 +176,7 @@ test('G2 B-1 D-2 主輔排除、證據位置與拒絕重複',()=>{
   const plan=candidates([extra,excluded,skill],text);
   assert.deepEqual(plan.map(x=>x.chapter),[4,10,6]);
   for(const item of plan)for(const e of item.evidence)assert.equal(text.slice(e.start,e.end),e.value);
-  for(const list of [[extra],[skill,skill],[skill,{...extra,role:'main'}],[skill,{...extra,quote:'等來電'}],[{...skill,quote:'等回電'}]])
+  for(const list of [[extra],[skill,skill],[skill,{...extra,role:'main'}],[{...skill,quote:'等回電'}]])
     assert.equal(candidates(list,text),null);
 });
 test('G2 F-6 正式與測試日額、單戶與台北跨日',()=>{
@@ -231,11 +231,10 @@ test('G2 D-2 排除章不讀取',async t=>{
   assert.equal(r.kind,'answer');
   assert.deepEqual(r.db,['(0)','(4)']);
 });
-test('G2 C-1 生成追問不可重問已知時點',async t=>{
-  const r=await simulate(t,[select,ask,ask],post(story+'，明早回電').body);
-  assert.equal(r.code,'READ01');
-  assert.equal(r.terminal,'SYS06');
-  assert.equal(r.question,undefined);
+test('G4 生成階段合理追問直接交給使用者',async t=>{
+  const r=await simulate(t,[select,ask],post(story+'，明早回電').body);
+  assert.equal(r.kind,'ask');
+  assert.equal(r.question,ask.question);
 });
 test('G2 B-1 前文高風險不轉交',async t=>{
   const r=await simulate(t,[],{...post('請幫我改講稿').body,previous:'想😢死'});

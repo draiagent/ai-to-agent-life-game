@@ -50,7 +50,7 @@ const goal=[ask('goal','你希望處理的目標是什麼？')];
 const scenarios=[
  [ask('recurrence','這個畫面是否一再出現，讓你覺得這次也會一樣？')],
  answer([[2,'想教課','等有人邀才準備']],'寫一份教課大綱。','讓人了解你想教的內容。'),
- answer([[3,'今天沒趕上車','永遠都趕不上']],'','一次經驗不等於永遠。'),
+ answer([[3,'今天沒趕上車','永遠都趕不上']],'查詢下一班車。','一次經驗不等於永遠。'),
  answer([[4,'等來電','文件都沒看']],'打開文件，來電時暫停。','等待時可以做能中斷的事。'),
  answer([[5,'擔心女兒','逼她取消旅行']],'寫下「我想了解旅行安排，你可以拒絕，好嗎？」','請求要保留選擇。'),
  answer([[6,'約好明早回電','擔心得睡不著']],'寫下「明早回電，現在先休息」。','保留約定。'),
@@ -95,7 +95,7 @@ routeTest('B-3 限制','只剩十分鐘，所以一定失敗',answer([[10,'只�
   '我用十分鐘寫下一件能做的事。','時間短不代表一定失敗。'),'10');
 for(const [sentence,event] of [['昨天被拒，所以每次都失敗','昨天被拒'],['每次都失敗，昨天又被拒了','昨天又被拒了']]){
   const seq=answer([[3,event,'每次都失敗']],'','一次被拒不代表每次都失敗。');
-  seq[1].nextAction='核對被拒原因';
+  seq[1].action='核對被拒原因。'; // G4: chapter 3 uses the common answer path
   routeTest('B-3 順序 '+sentence,sentence,seq,'3');
 }
 routeTest('D-03 事件缺失','我總是錯過機會，想改寫這段經歷。',[ask('event','你想改寫的是哪一次具體經歷？')],'ask');
@@ -303,7 +303,7 @@ test('G3 裝置整合 模擬 DOM 和 IndexedDB 至真實 API handler',async t=>{
   await ui.send.onclick();
   assert.equal(db.size,0);
   await ui.send.onclick();
-  assert.match(ui.out.textContent,/裝置快取/);
+  assert.match(ui.out.textContent,/沿用一小時內的相同回答/);
   assert.equal(stats.calls,2);
   await ui.save.onclick();
   assert.equal(db.size,1);

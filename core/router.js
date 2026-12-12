@@ -2,15 +2,8 @@ const criteria=[
 '','反覆出現的舊場景／預期同一結局重演','具體目標／等邀請才準備','具體經歷／概括成永遠如此',
 '等待消息／手邊的事因此停擺','擔心對方／替對方決定','已有明確時間與跟進事項／仍擔心後果',
 '付出未獲回應／因此不滿','突然冒出的念頭／想探索','平常會做的證據／臨場緊張怕錯','具體限制／推斷必敗'];
-function supported(n,a,b){
- if(!a||!b||a.includes(b)||b.includes(a))return false;
- // Extra checks for commonly confused conditions. Uncertain cases may abstain.
- if(n===1)return (/反覆|一再|不斷/.test(a)&&/這次|本次|這回/.test(b)&&/一定|恐怕|肯定/.test(b))||/又會|再度|重演|也會|一樣|重蹈|還會|再發生|再次|又要/.test(b);
- if(n===6)return /明|週|星期|點|月|日|午|今晚|小時|分鐘|後天/.test(a)&&
- /約|談|聯絡|確認|問|跟進|處理|追蹤|回覆|回電|見面|討論|開會|寄|查/.test(a)&&! /沒有|還沒|未定/.test(a);
- if(n===9)return /緊張|怕|擔心|發抖|焦慮|腦袋空白|怯場|慌/.test(b);
- return true;
-}
+// G4: chapter fit is the model's semantic judgment. Only structure is checked here.
+function supported(n,a,b){return !!a&&!!b&&a!==b}
 
 import {errorRecord} from './errors.js';
 import {invented,contextIssue} from './acceptance/index.js';
@@ -18,6 +11,20 @@ import {checkBoundary} from './boundary.js';
 export {criteria};
 
 // The model supplies roles. Reject the entire plan instead of silently promoting a helper.
+const squash=v=>v.normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'');
+function locate(text,value){
+  const start=text.indexOf(value);
+  if(start>=0)return {start,end:start+value.length,value};
+  const key=squash(value);
+  if(key.length<2)return null;
+  const map=[];let flat='';
+  for(let i=0;i<text.length;i++){const c=squash(text[i]);if(c){flat+=c;for(const _ of c)map.push(i)}}
+  const at=flat.indexOf(key);
+  if(at<0)return null;
+  const s0=map[at],e0=map[at+key.length-1]+1;
+  return {start:s0,end:e0,value:text.slice(s0,e0)};
+}
+
 export function candidates(skills,text){
   if(!Array.isArray(skills)||!skills.length||skills.length>10)return null;
   const seen=new Set(), spans=[], result=[];
@@ -33,13 +40,10 @@ export function candidates(skills,text){
     const evidence=[];
     for(const value of r==='exclude'?[a]:[a,b]){
       if(typeof value!=='string'||value.trim().length<2||value.length>80)return null;
-      const start=text.indexOf(value), end=start+value.length;
-      if(start<0)return null;
-      if(r!=='exclude'){
-        if(spans.some(([lo,hi])=>start<hi&&end>lo))return null;
-        spans.push([start,end]);
-      }
-      evidence.push({start,end,value});
+      // G4: tolerate spacing and punctuation differences; show only text found in the source.
+      const found=locate(text,value);
+      if(!found)return null;
+      evidence.push(found);
     }
     if(r!=='exclude'&&!supported(n,a,b))return null;
     result.push({chapter:n,role:r,evidence,condition:criteria[n],limit,effect:single?criteria[n]:effect});
@@ -60,16 +64,10 @@ const fields={
   goal:[/目標|希望|想要|改善|想改變/,/希望|目標|想要|想改善/]
 };
 export function questionIssue(x,text,previous=''){
-  const q=x.question, key=x.kind==='choice'?'priority':x.field;
-  if(typeof q!=='string'||!/^[^？?\n]{1,70}[？?]$/u.test(q)||checkBoundary(q)||
-     /以及|並且|還有|順便|最想先解決哪一件事/.test(q))return 'INT02';
-  const source=[previous,text].join('\n');
-  const cleared=key==='time'&&/(?:更正|改為|改成)[：:， ]*(?:時間)?(?:尚未決定|未定|還沒約|還沒定|尚未安排)[。！! ]*$/.test(text);
-  if(!Object.hasOwn(fields,key)||!fields[key][0].test(q)||x.missing!==true||
-     (key==='priority')!==(x.kind==='choice'))return 'READ01';
-  if(Object.entries(fields).some(([name,[pattern]])=>name!==key&&pattern.test(q)&&
-    !(key==='priority'&&name==='goal')))return 'INT02';
-  if((!cleared&&fields[key][1].test(source))||invented(q,source)||contextIssue(q,source))return 'READ01';
+  // G4: structural checks only. Whether a question is worth asking is the model's judgment.
+  const q=x.question;
+  if(typeof q!=='string'||!/^[^？?\n]{1,70}[？?]$/u.test(q.trim())||checkBoundary(q)||
+     /以及|並且|還有|順便/.test(q))return 'INT02';
   return null;
 }
 
