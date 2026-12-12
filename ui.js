@@ -1,3 +1,5 @@
+import { analyze, titles, cues, ideas, samples } from './engine.js';
+import { checkBoundary } from './core/boundary.js';
 const $=s=>document.querySelector(s), main=$('main'), modal=$('dialog'), key='life.practice.v1';
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const paths={book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',save:'M6 3H18V21L12 17L6 21Z',lock:'M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17',spark:'M10 4Q11 13 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22',mic:'M9 5A3 3 0 0 1 15 5V11A3 3 0 0 1 9 11ZM5 10A7 7 0 0 0 19 10M12 17V22M8 22H16',heart:'M12 21L3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z',moon:'M19 16A9 9 0 0 1 8 4A9 9 0 1 0 19 16Z',undo:'M9 4L3 10L9 16M3 10H15A5 5 0 0 1 15 20H11'};
@@ -20,12 +22,13 @@ function start(value=''){
 function frame(title,html){render('<section class="panel result"><h2>'+esc(title)+'</h2><p class="quote">'+esc(input)+'</p>'+html+'<div class="actions"><button id="edit">'+icon('undo')+'修改原句</button><button id="new">重新開始</button></div></section>');$('#edit').onclick=()=>start(input);$('#new').onclick=()=>start()}
 function run(){
  r=analyze(input,f);
+ if(r.kind==='handoff'){frame(r.title,'<p>'+esc(r.msg)+'</p><a href="/api/agent">雲端測試入口</a>');return}
  if(r.title){frame(r.title,'<p>'+esc(r.msg)+'</p>');return}
  if(!r.key){show();return}
  const k=r.key;
  frame('先釐清一件事','<p>'+esc(r.q)+'</p>'+(r.opts?'<div class="actions">'+r.opts.map(o=>'<button class="choice">'+esc(o)+'</button>').join('')+'</div>':'<textarea aria-label="補充說明" maxlength="100" placeholder="寫下你的回答…"></textarea><div class="actions"><button class="primary" id="answer">繼續</button></div><span class="error" role="alert"></span>'));
  function answer(v){if(!v){$('.error').textContent='請先填寫回答。';return}
- let check=analyze(v);if(check.title){frame(check.title,'<p>'+esc(check.msg)+'</p>');return}
+ let check=checkBoundary(v);if(check){frame(check.title,'<p>'+esc(check.message)+'</p>');return}
  if(k==='detail')input=v;else f[k]=v;run()}
  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(b.textContent));if($('#answer'))$('#answer').onclick=()=>answer($('textarea').value.trim())
 }
@@ -47,7 +50,7 @@ function feedback(){
  frame('這一步，進行得如何？','<div class="answer"><h3>原訂行動</h3>'+esc(r.act)+'</div><div class="actions"><button class="primary" id="did">已經試過</button><button class="pill" id="notyet">還沒做</button><button id="back">返回</button></div><div id="status" role="status"></div>');
  $('#back').onclick=show;
  $('#notyet').onclick=()=>{$('#status').innerHTML='<p>還沒開始也可以。是哪一件事讓你暫時無法開始？</p><div class="actions"><button class="pill" id="later">留到下次</button><button id="change">換個角度再想想</button></div>';$('#later').onclick=()=>id?show():save(false,'');$('#change').onclick=()=>start(input+'。我還沒開始，因為')};
- $('#did').onclick=()=>{$('#status').innerHTML='<h3>'+esc(r.follow||'你實際做了什麼？')+'</h3><textarea maxlength="500" aria-label="行動結果" placeholder="寫下經過，沒有特別感覺也可以。"></textarea><div class="actions"><button id="finish" class="primary">儲存回報</button></div><div class="error" role="alert"></div>';$('#finish').onclick=()=>{let note=$('textarea').value.trim();if(!note){$('.error').textContent='請寫下實際經過。';return}if(/還沒做|沒有做|未開始|還沒開始|還沒試/.test(note)){$('#notyet').click();return}let check=analyze(note);if(check.title){frame(check.title,'<p>'+esc(check.msg)+'</p>');return}save(true,note)}};
+ $('#did').onclick=()=>{$('#status').innerHTML='<h3>'+esc(r.follow||'你實際做了什麼？')+'</h3><textarea maxlength="500" aria-label="行動結果" placeholder="寫下經過，沒有特別感覺也可以。"></textarea><div class="actions"><button id="finish" class="primary">儲存回報</button></div><div class="error" role="alert"></div>';$('#finish').onclick=()=>{let note=$('textarea').value.trim();if(!note){$('.error').textContent='請寫下實際經過。';return}const risk=checkBoundary(note);if(risk){frame(risk.title,'<p>'+esc(risk.message)+'</p>');return}if(/還沒做|沒有做|未開始|還沒開始|還沒試/.test(note)){$('#notyet').click();return}save(true,note)}};
 }
 $('#notes').onclick=()=>{
  dialog('<h2>我的練習</h2><p class="muted">僅儲存在目前的瀏覽器。</p>'+(historyList.length?historyList.map((x,i)=>'<section class="entry"><small>'+esc(x.date)+' · '+(x.done?'已回報':'待回報')+'</small><p>'+esc(x.input)+'</p><button class="pill" data-open="'+i+'">'+(x.done?'檢視紀錄':'繼續練習')+'</button><button data-del="'+i+'">刪除</button></section>').join(''):'<p>還沒有紀錄。取得啟示後，按「儲存練習」即可在這裡回顧。</p>'));
@@ -56,5 +59,5 @@ $('#notes').onclick=()=>{
 };
 $('#guide').onclick=()=>{dialog('<h2>十章法則指南</h2><p class="muted">展開章節，選一個例子開始練習。</p>'+cues.slice(1).map((c,i)=>'<details><summary>'+label(i+1)+'</summary><p>'+c+'。'+ideas[i+1]+'</p><button class="pill" data-example="'+(i+1)+'">帶入範例</button></details>').join(''));document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>start(samples[b.dataset.example]))};
 $('#home').onclick=()=>start();
-$('#info').onclick=()=>dialog('<h2>關於這份練習</h2><p>依《人生遊戲贏家法則》十章設計。試用版使用本機關鍵詞和情境規則，沒有連接生成式 AI，可能誤判。你可以修改原句，或從法則指南選擇例子。</p><h3>你的紀錄由你保管</h3><p>輸入內容只在此頁處理。按下儲存或留到下次後，紀錄會保存在這個瀏覽器，沒有跨裝置同步。共用裝置的使用者可能看到紀錄，可至「我的練習」刪除。清除網站資料也會清空紀錄。</p><h3>使用範圍</h3><p>適合日常反思，無法提供專業診斷或即時救援。若有立即危險，請聯絡當地緊急服務。</p><hr><small>AI Coach 益力康陳董 × CGM Coach 血糖教練<br>2026 AI to Agent ｜ 2027 AI to AGI Agent</small>');
+$('#info').onclick=()=>dialog('<h2>關於這份練習</h2><p>依《人生遊戲贏家法則》十章設計。本機只做安全與範圍核對。雲端測試需另行登入及送出，請使用虛構情境。你可以修改原句，或從法則指南選擇例子。</p><h3>你的紀錄由你保管</h3><p>輸入內容只在此頁處理。按下儲存或留到下次後，紀錄會保存在這個瀏覽器，沒有跨裝置同步。共用裝置的使用者可能看到紀錄，可至「我的練習」刪除。清除網站資料也會清空紀錄。</p><h3>使用範圍</h3><p>適合日常反思，無法提供專業診斷或即時救援。若有立即危險，請聯絡當地緊急服務。</p><hr><small>AI Coach 益力康陳董 × CGM Coach 血糖教練<br>2026 AI to Agent ｜ 2027 AI to AGI Agent</small>');
 start();

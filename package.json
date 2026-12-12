@@ -1,0 +1,8 @@
+{
+  "name": "ai-to-agent-life-game",
+  "version": "0.1.0-g1.r2",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test --test-reporter=tap tests/*.test.js" }
+}
