@@ -65,7 +65,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
   }
   function blocked(code){
     return report({kind:'blocked',message:'系統未完成，請稍後再試。',
-      ...errorRecord(firstFailure||code,true)},code);
+      ...errorRecord(code==='QUOTA'?'SYS06':firstFailure||code,true)},code);
   }
   function retry(code){
     firstFailure??=code;
@@ -108,7 +108,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
     if(!model||!gemini)return blocked('SYS06');
     const [dispatcher]=await load([0]);
     step='SYS06';
-    if(!await reserve(uid,deadline))return blocked('SYS06');
+    if(!await reserve(uid,deadline))return blocked('QUOTA');
     reserved=true;
     let plan,route,repair='';
     const routing=dispatcher.split('## 4 ')[0]+
@@ -182,7 +182,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
     }
     let correction='';
     for(;;){
-      const x=await ask('COACH',(rewriteOnly?rewritePrompt:instruction+contract)+correction,rewriteOnly?rewriteSchema:resultSchema,350);
+      const x=await ask('COACH',(rewriteOnly?rewritePrompt:instruction+contract)+correction,rewriteOnly?rewriteSchema:resultSchema,400);
       if(x.kind==='stop'||x.kind==='danger')return gate(x,'COACH');
       step='CHECK06';
       if(x.kind==='ask'){

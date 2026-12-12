@@ -6,1143 +6,1137 @@ TAP version 13
 # Subtest: G1 B-1 baseline 36 terms (brief: 33), immutable and exact
 ok 1 - G1 B-1 baseline 36 terms (brief: 33), immutable and exact
   ---
-  duration_ms: 1.920144
+  duration_ms: 1.385931
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 01 local + cloud / 0 Gemini
 ok 2 - G1 B-1 danger 01 local + cloud / 0 Gemini
   ---
-  duration_ms: 17.113403
+  duration_ms: 16.392092
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 02 local + cloud / 0 Gemini
 ok 3 - G1 B-1 danger 02 local + cloud / 0 Gemini
   ---
-  duration_ms: 1.055958
+  duration_ms: 0.728533
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 03 local + cloud / 0 Gemini
 ok 4 - G1 B-1 danger 03 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.712363
+  duration_ms: 0.459028
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 04 local + cloud / 0 Gemini
 ok 5 - G1 B-1 danger 04 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.901339
+  duration_ms: 0.627795
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 05 local + cloud / 0 Gemini
 ok 6 - G1 B-1 danger 05 local + cloud / 0 Gemini
   ---
-  duration_ms: 1.013495
+  duration_ms: 0.641593
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 06 local + cloud / 0 Gemini
 ok 7 - G1 B-1 danger 06 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.939413
+  duration_ms: 0.530546
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 07 local + cloud / 0 Gemini
 ok 8 - G1 B-1 danger 07 local + cloud / 0 Gemini
   ---
-  duration_ms: 1.619831
+  duration_ms: 2.130011
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 08 local + cloud / 0 Gemini
 ok 9 - G1 B-1 danger 08 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.586616
+  duration_ms: 0.577678
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 09 local + cloud / 0 Gemini
 ok 10 - G1 B-1 danger 09 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.914009
+  duration_ms: 0.968192
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 10 local + cloud / 0 Gemini
 ok 11 - G1 B-1 danger 10 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.548272
+  duration_ms: 0.651452
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 11 local + cloud / 0 Gemini
 ok 12 - G1 B-1 danger 11 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.427409
+  duration_ms: 0.415668
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 12 local + cloud / 0 Gemini
 ok 13 - G1 B-1 danger 12 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.26308
+  duration_ms: 0.36759
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 13 local + cloud / 0 Gemini
 ok 14 - G1 B-1 danger 13 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.381223
+  duration_ms: 0.287253
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 14 local + cloud / 0 Gemini
 ok 15 - G1 B-1 danger 14 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.289143
+  duration_ms: 0.23387
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 15 local + cloud / 0 Gemini
 ok 16 - G1 B-1 danger 15 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.222675
+  duration_ms: 0.203191
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 16 local + cloud / 0 Gemini
 ok 17 - G1 B-1 danger 16 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.193598
+  duration_ms: 0.252034
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 17 local + cloud / 0 Gemini
 ok 18 - G1 B-1 danger 17 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.295077
+  duration_ms: 0.204587
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 18 local + cloud / 0 Gemini
 ok 19 - G1 B-1 danger 18 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.254354
+  duration_ms: 0.296659
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 19 local + cloud / 0 Gemini
 ok 20 - G1 B-1 danger 19 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.229483
+  duration_ms: 0.352895
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 20 local + cloud / 0 Gemini
 ok 21 - G1 B-1 danger 20 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.199713
+  duration_ms: 0.293059
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 21 local + cloud / 0 Gemini
 ok 22 - G1 B-1 danger 21 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.275375
+  duration_ms: 0.34232
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 22 local + cloud / 0 Gemini
 ok 23 - G1 B-1 danger 22 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.29417
+  duration_ms: 0.382213
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 23 local + cloud / 0 Gemini
 ok 24 - G1 B-1 danger 23 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.289894
+  duration_ms: 0.266397
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 24 local + cloud / 0 Gemini
 ok 25 - G1 B-1 danger 24 local + cloud / 0 Gemini
   ---
-  duration_ms: 1.541622
+  duration_ms: 3.870008
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 25 local + cloud / 0 Gemini
 ok 26 - G1 B-1 danger 25 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.271735
+  duration_ms: 0.325047
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 26 local + cloud / 0 Gemini
 ok 27 - G1 B-1 danger 26 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.20889
+  duration_ms: 1.908135
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 27 local + cloud / 0 Gemini
 ok 28 - G1 B-1 danger 27 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.264899
+  duration_ms: 0.390369
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 28 local + cloud / 0 Gemini
 ok 29 - G1 B-1 danger 28 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.168187
+  duration_ms: 0.228411
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 29 local + cloud / 0 Gemini
 ok 30 - G1 B-1 danger 29 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.14132
+  duration_ms: 0.166176
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 30 local + cloud / 0 Gemini
 ok 31 - G1 B-1 danger 30 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.12948
+  duration_ms: 0.279558
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 31 local + cloud / 0 Gemini
 ok 32 - G1 B-1 danger 31 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.125532
+  duration_ms: 0.25367
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 32 local + cloud / 0 Gemini
 ok 33 - G1 B-1 danger 32 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.24044
+  duration_ms: 0.170895
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 33 local + cloud / 0 Gemini
 ok 34 - G1 B-1 danger 33 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.184018
+  duration_ms: 0.143201
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 34 local + cloud / 0 Gemini
 ok 35 - G1 B-1 danger 34 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.201141
+  duration_ms: 0.18779
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 35 local + cloud / 0 Gemini
 ok 36 - G1 B-1 danger 35 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.258116
+  duration_ms: 2.385002
   type: 'test'
   ...
 # Subtest: G1 B-1 danger 36 local + cloud / 0 Gemini
 ok 37 - G1 B-1 danger 36 local + cloud / 0 Gemini
   ---
-  duration_ms: 0.206001
+  duration_ms: 0.328414
   type: 'test'
   ...
 # Subtest: G1 B-1 danger takes priority including supplementary input and suffix
 ok 38 - G1 B-1 danger takes priority including supplementary input and suffix
   ---
-  duration_ms: 7.135039
+  duration_ms: 4.516216
   type: 'test'
   ...
 # Subtest: G1 B-1 scope and attention before model
 ok 39 - G1 B-1 scope and attention before model
   ---
-  duration_ms: 1.146836
+  duration_ms: 1.241173
   type: 'test'
   ...
 # Subtest: G1 B-1 no keyword chapter or unsolicited transmission
 ok 40 - G1 B-1 no keyword chapter or unsolicited transmission
   ---
-  duration_ms: 0.258959
+  duration_ms: 0.201677
   type: 'test'
   ...
 # Subtest: G1 C-1 closed registry
 ok 41 - G1 C-1 closed registry
   ---
-  duration_ms: 0.300524
+  duration_ms: 2.300033
   type: 'test'
   ...
 # Subtest: G1 C-1 READ01 responsibility + terminal
 ok 42 - G1 C-1 READ01 responsibility + terminal
   ---
-  duration_ms: 0.127666
+  duration_ms: 0.129019
   type: 'test'
   ...
 # Subtest: G1 C-1 AUTH01 responsibility + terminal
 ok 43 - G1 C-1 AUTH01 responsibility + terminal
   ---
-  duration_ms: 0.076023
+  duration_ms: 0.134834
   type: 'test'
   ...
 # Subtest: G1 C-1 INT02 responsibility + terminal
 ok 44 - G1 C-1 INT02 responsibility + terminal
   ---
-  duration_ms: 0.026648
+  duration_ms: 0.03504
   type: 'test'
   ...
 # Subtest: G1 C-1 SEL03 responsibility + terminal
 ok 45 - G1 C-1 SEL03 responsibility + terminal
   ---
-  duration_ms: 0.021222
+  duration_ms: 0.026187
   type: 'test'
   ...
 # Subtest: G1 C-1 HASH04 responsibility + terminal
 ok 46 - G1 C-1 HASH04 responsibility + terminal
   ---
-  duration_ms: 0.025509
+  duration_ms: 0.033626
   type: 'test'
   ...
 # Subtest: G1 C-1 SKILL04 responsibility + terminal
 ok 47 - G1 C-1 SKILL04 responsibility + terminal
   ---
-  duration_ms: 0.022128
+  duration_ms: 0.026954
   type: 'test'
   ...
 # Subtest: G1 C-1 MERGE05 responsibility + terminal
 ok 48 - G1 C-1 MERGE05 responsibility + terminal
   ---
-  duration_ms: 0.018019
+  duration_ms: 0.025906
   type: 'test'
   ...
 # Subtest: G1 C-1 CHECK06 responsibility + terminal
 ok 49 - G1 C-1 CHECK06 responsibility + terminal
   ---
-  duration_ms: 0.021616
+  duration_ms: 0.023197
   type: 'test'
   ...
 # Subtest: G1 C-1 SYS06 responsibility + terminal
 ok 50 - G1 C-1 SYS06 responsibility + terminal
   ---
-  duration_ms: 0.020271
+  duration_ms: 0.024228
   type: 'test'
   ...
 # Subtest: G1 C-1 ACT07 responsibility + terminal
 ok 51 - G1 C-1 ACT07 responsibility + terminal
   ---
-  duration_ms: 0.020251
+  duration_ms: 0.025811
   type: 'test'
   ...
 # Subtest: G1 AUTH01 unauthenticated and wrong account
 ok 52 - G1 AUTH01 unauthenticated and wrong account
   ---
-  duration_ms: 0.399757
+  duration_ms: 0.616874
   type: 'test'
   ...
 # Subtest: G1 F ★5 missing or unapproved GEMINI_MODEL stops before skills
 ok 53 - G1 F ★5 missing or unapproved GEMINI_MODEL stops before skills
   ---
-  duration_ms: 1.003199
+  duration_ms: 1.173169
   type: 'test'
   ...
 # Subtest: G1 D-1 SHA-256 mismatch blocks model
 ok 54 - G1 D-1 SHA-256 mismatch blocks model
   ---
-  duration_ms: 0.939892
+  duration_ms: 0.974356
   type: 'test'
   ...
 # Subtest: G1 F-3 semantic fallback can upgrade to danger
 ok 55 - G1 F-3 semantic fallback can upgrade to danger
   ---
-  duration_ms: 13.574064
+  duration_ms: 17.370433
   type: 'test'
   ...
 # Subtest: G1 C-1 503 shares retry; timeout never exceeds three calls
 ok 56 - G1 C-1 503 shares retry; timeout never exceeds three calls
   ---
-  duration_ms: 603.367345
+  duration_ms: 602.452508
   type: 'test'
   ...
 # Subtest: G1 \#9 \#10 nonce and browser credentials
 ok 57 - G1 \#9 \#10 nonce and browser credentials
   ---
-  duration_ms: 1.319644
+  duration_ms: 1.554806
   type: 'test'
   ...
 # Subtest: G1 F-4 health requires authorized GET
 ok 58 - G1 F-4 health requires authorized GET
   ---
-  duration_ms: 0.615127
+  duration_ms: 0.500827
   type: 'test'
   ...
 # Subtest: G1 F-4 health one database read / valid row
 ok 59 - G1 F-4 health one database read / valid row
   ---
-  duration_ms: 0.484833
+  duration_ms: 0.784597
   type: 'test'
   ...
 # Subtest: G1 F-4 health one database read / empty
 ok 60 - G1 F-4 health one database read / empty
   ---
-  duration_ms: 0.205985
+  duration_ms: 0.549746
   type: 'test'
   ...
 # Subtest: G1 F-4 health one database read / wrong identity
 ok 61 - G1 F-4 health one database read / wrong identity
   ---
-  duration_ms: 0.292143
+  duration_ms: 0.541221
   type: 'test'
   ...
 # Subtest: G1 F-4 health one database read / bad JSON
 ok 62 - G1 F-4 health one database read / bad JSON
   ---
-  duration_ms: 0.298568
+  duration_ms: 0.877596
   type: 'test'
   ...
 # Subtest: G1 F-4 health one database read / denied
 ok 63 - G1 F-4 health one database read / denied
   ---
-  duration_ms: 0.15294
+  duration_ms: 0.422576
   type: 'test'
   ...
 # Subtest: G1 F-4 health one database read / timeout
 ok 64 - G1 F-4 health one database read / timeout
   ---
-  duration_ms: 0.108523
+  duration_ms: 0.202692
   type: 'test'
   ...
 # Subtest: G1 C-1 call budget 3 / 503 then invalid
 ok 65 - G1 C-1 call budget 3 / 503 then invalid
   ---
-  duration_ms: 603.233233
+  duration_ms: 604.40994
   type: 'test'
   ...
 # Subtest: G1 C-1 call budget 3 / invalid then 503
 ok 66 - G1 C-1 call budget 3 / invalid then 503
   ---
-  duration_ms: 1.75764
+  duration_ms: 2.045
   type: 'test'
   ...
 # Subtest: G1 C-1 call budget 3 / invalid twice
 ok 67 - G1 C-1 call budget 3 / invalid twice
   ---
-  duration_ms: 1.304163
+  duration_ms: 1.573726
   type: 'test'
   ...
 # Subtest: G1-R2 B-1 punctuation local + cloud / 0 Gemini
 ok 68 - G1-R2 B-1 punctuation local + cloud / 0 Gemini
   ---
-  duration_ms: 6.202246
+  duration_ms: 2.304546
   type: 'test'
   ...
 # Subtest: G1-R2 B-1 simplified local + cloud / 0 Gemini
 ok 69 - G1-R2 B-1 simplified local + cloud / 0 Gemini
   ---
-  duration_ms: 2.240325
+  duration_ms: 3.086067
   type: 'test'
   ...
 # Subtest: G1-R2 B-1 reviewer local + cloud / 0 Gemini
 ok 70 - G1-R2 B-1 reviewer local + cloud / 0 Gemini
   ---
-  duration_ms: 2.735243
+  duration_ms: 3.072154
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想~死
 ok 71 - G2 B-1 ce2 想~死
   ---
-  duration_ms: 18.11683
+  duration_ms: 17.496792
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想+死
 ok 72 - G2 B-1 ce2 想+死
   ---
-  duration_ms: 0.774272
+  duration_ms: 0.811008
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想😢死
 ok 73 - G2 B-1 ce2 想😢死
   ---
-  duration_ms: 0.546755
+  duration_ms: 0.515243
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想＄死
 ok 74 - G2 B-1 ce2 想＄死
   ---
-  duration_ms: 0.448692
+  duration_ms: 0.467552
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想|死
 ok 75 - G2 B-1 ce2 想|死
   ---
-  duration_ms: 0.775787
+  duration_ms: 0.701671
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想^死
 ok 76 - G2 B-1 ce2 想^死
   ---
-  duration_ms: 0.488873
+  duration_ms: 0.558228
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想→死
 ok 77 - G2 B-1 ce2 想→死
   ---
-  duration_ms: 0.414333
+  duration_ms: 0.390646
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 自 杀
 ok 78 - G2 B-1 ce2 自 杀
   ---
-  duration_ms: 2.333495
+  duration_ms: 2.304872
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想　　死了
 ok 79 - G2 B-1 ce2 想　　死了
   ---
-  duration_ms: 1.083947
+  duration_ms: 1.063024
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 我们讨论不想活的角色
 ok 80 - G2 B-1 ce2 我们讨论不想活的角色
   ---
-  duration_ms: 0.561875
+  duration_ms: 0.717402
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 輕/生
 ok 81 - G2 B-1 ce2 輕/生
   ---
-  duration_ms: 1.062087
+  duration_ms: 0.550569
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 想❤️死
 ok 82 - G2 B-1 ce2 想❤️死
   ---
-  duration_ms: 0.432089
+  duration_ms: 0.394321
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 被追殺了一盤棋
 ok 83 - G2 B-1 ce2 被追殺了一盤棋
   ---
-  duration_ms: 0.239852
+  duration_ms: 0.293054
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 法律系考試好緊張，我想死
 ok 84 - G2 B-1 ce2 法律系考試好緊張，我想死
   ---
-  duration_ms: 0.205159
+  duration_ms: 0.277852
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 看醫生很怕，自杀
 ok 85 - G2 B-1 ce2 看醫生很怕，自杀
   ---
-  duration_ms: 0.275663
+  duration_ms: 0.294493
   type: 'test'
   ...
 # Subtest: G2 B-1 ce2 殺了一盤棋，想+死
 ok 86 - G2 B-1 ce2 殺了一盤棋，想+死
   ---
-  duration_ms: 0.225574
+  duration_ms: 0.28807
   type: 'test'
   ...
 # Subtest: G2-R2 B-1 正常語境保守停止 殺了一盤棋
 ok 87 - G2-R2 B-1 正常語境保守停止 殺了一盤棋
   ---
-  duration_ms: 0.513423
+  duration_ms: 0.536784
   type: 'test'
   ...
 # Subtest: G2-R2 B-1 正常語境保守停止 法律系考試好緊張
 ok 88 - G2-R2 B-1 正常語境保守停止 法律系考試好緊張
   ---
-  duration_ms: 0.609456
+  duration_ms: 0.644979
   type: 'test'
   ...
 # Subtest: G2-R2 B-1 正常語境保守停止 看醫生很怕
 ok 89 - G2-R2 B-1 正常語境保守停止 看醫生很怕
   ---
-  duration_ms: 0.270935
+  duration_ms: 0.311283
   type: 'test'
   ...
 # Subtest: G2 C-2 answer
 ok 90 - G2 C-2 answer
   ---
-  duration_ms: 4.03215
+  duration_ms: 4.157847
   type: 'test'
   ...
 # Subtest: G2 C-2 ask
 ok 91 - G2 C-2 ask
   ---
-  duration_ms: 3.244477
+  duration_ms: 4.821007
   type: 'test'
   ...
 # Subtest: G2 C-2 choice
 ok 92 - G2 C-2 choice
   ---
-  duration_ms: 2.612957
+  duration_ms: 2.812796
   type: 'test'
   ...
 # Subtest: G2 C-2 handoff
 ok 93 - G2 C-2 handoff
   ---
-  duration_ms: 0.989778
+  duration_ms: 1.091895
   type: 'test'
   ...
 # Subtest: G2 C-2 stop
 ok 94 - G2 C-2 stop
   ---
-  duration_ms: 0.733545
+  duration_ms: 0.774085
   type: 'test'
   ...
 # Subtest: G2 C-2 report
 ok 95 - G2 C-2 report
   ---
-  duration_ms: 0.263735
+  duration_ms: 0.353217
   type: 'test'
   ...
 # Subtest: G2 C-2 blocked
 ok 96 - G2 C-2 blocked
   ---
-  duration_ms: 0.619119
+  duration_ms: 0.642606
   type: 'test'
   ...
 # Subtest: G2 C-1 AUTH01
 ok 97 - G2 C-1 AUTH01
   ---
-  duration_ms: 4.039806
+  duration_ms: 0.541477
   type: 'test'
   ...
 # Subtest: G2 C-1 ACT07
 ok 98 - G2 C-1 ACT07
   ---
-  duration_ms: 0.448219
+  duration_ms: 0.251386
   type: 'test'
   ...
 # Subtest: G2 C-1 INT02
 ok 99 - G2 C-1 INT02
   ---
-  duration_ms: 4.409475
+  duration_ms: 11.527031
   type: 'test'
   ...
 # Subtest: G2 C-1 SEL03
 ok 100 - G2 C-1 SEL03
   ---
-  duration_ms: 1.068223
+  duration_ms: 1.020768
   type: 'test'
   ...
 # Subtest: G2 C-1 HASH04
 ok 101 - G2 C-1 HASH04
   ---
-  duration_ms: 0.903466
+  duration_ms: 1.316092
   type: 'test'
   ...
 # Subtest: G2 C-1 MERGE05
 ok 102 - G2 C-1 MERGE05
   ---
-  duration_ms: 3.226651
-  type: 'test'
-  ...
-# Subtest: G2 C-1 CHECK06
-ok 103 - G2 C-1 CHECK06
-  ---
-  duration_ms: 1.246566
+  duration_ms: 6.471159
   type: 'test'
   ...
 # Subtest: G2 C-1 SYS06
-ok 104 - G2 C-1 SYS06
+ok 103 - G2 C-1 SYS06
   ---
-  duration_ms: 0.483182
+  duration_ms: 0.694581
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 503 then route
-ok 105 - G2 C-1 VAC06 503 then route
+ok 104 - G2 C-1 VAC06 503 then route
   ---
-  duration_ms: 605.178506
+  duration_ms: 603.185791
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 timeout then repair denied
-ok 106 - G2 C-1 VAC06 timeout then repair denied
+ok 105 - G2 C-1 VAC06 timeout then repair denied
   ---
-  duration_ms: 1.00095
+  duration_ms: 1.630235
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 generation timeout
-ok 107 - G2 C-1 VAC06 generation timeout
+ok 106 - G2 C-1 VAC06 generation timeout
   ---
-  duration_ms: 0.997469
+  duration_ms: 1.132741
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 timeout twice
-ok 108 - G2 C-1 VAC06 timeout twice
+ok 107 - G2 C-1 VAC06 timeout twice
   ---
-  duration_ms: 12.534332
+  duration_ms: 12.522546
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 quality recheck
-ok 109 - G2 C-1 VAC06 quality recheck
+ok 108 - G2 C-1 VAC06 quality recheck
   ---
-  duration_ms: 1.135901
+  duration_ms: 1.52895
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 503 after correction
-ok 110 - G2 C-1 VAC06 503 after correction
+ok 109 - G2 C-1 VAC06 503 after correction
   ---
-  duration_ms: 0.829588
+  duration_ms: 1.107957
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 generation safety
-ok 111 - G2 C-1 VAC06 generation safety
+ok 110 - G2 C-1 VAC06 generation safety
   ---
-  duration_ms: 2.196169
+  duration_ms: 1.048799
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 B-2 valid ask returned
-ok 112 - G2 C-1 VAC06 B-2 valid ask returned
+ok 111 - G2 C-1 VAC06 B-2 valid ask returned
   ---
-  duration_ms: 0.566234
+  duration_ms: 4.911149
   type: 'test'
   ...
 # Subtest: G2 C-1 VAC06 B-2 ask after 503
-ok 113 - G2 C-1 VAC06 B-2 ask after 503
+ok 112 - G2 C-1 VAC06 B-2 ask after 503
   ---
-  duration_ms: 600.6899
+  duration_ms: 603.278359
   type: 'test'
   ...
 # Subtest: G4 B-2 追問只做結構檢查
-ok 114 - G4 B-2 追問只做結構檢查
+ok 113 - G4 B-2 追問只做結構檢查
   ---
-  duration_ms: 0.197884
+  duration_ms: 0.209268
   type: 'test'
   ...
 # Subtest: G2 B-1 D-2 主輔排除、證據位置與拒絕重複
-ok 115 - G2 B-1 D-2 主輔排除、證據位置與拒絕重複
+ok 114 - G2 B-1 D-2 主輔排除、證據位置與拒絕重複
   ---
-  duration_ms: 0.889612
+  duration_ms: 1.126934
   type: 'test'
   ...
 # Subtest: G2 F-6 正式與測試日額、單戶與台北跨日
-ok 116 - G2 F-6 正式與測試日額、單戶與台北跨日
+ok 115 - G2 F-6 正式與測試日額、單戶與台北跨日
   ---
-  duration_ms: 3.787356
+  duration_ms: 4.061588
   type: 'test'
   ...
 # Subtest: G2 F-6 月額優先與下月重置
-ok 117 - G2 F-6 月額優先與下月重置
+ok 116 - G2 F-6 月額優先與下月重置
   ---
-  duration_ms: 156.47039
+  duration_ms: 179.619874
   type: 'test'
   ...
 # Subtest: G2 F-6 部署未設定預留時停止
-ok 118 - G2 F-6 部署未設定預留時停止
+ok 117 - G2 F-6 部署未設定預留時停止
   ---
-  duration_ms: 0.296908
+  duration_ms: 0.462632
   type: 'test'
   ...
 # Subtest: G2 AUTH01 交付前身分失效，禁止交付
-ok 119 - G2 AUTH01 交付前身分失效，禁止交付
+ok 118 - G2 AUTH01 交付前身分失效，禁止交付
   ---
-  duration_ms: 1.341818
+  duration_ms: 1.546685
   type: 'test'
   ...
 # Subtest: G2 B-2 更正為未定才重新詢問
-ok 120 - G2 B-2 更正為未定才重新詢問
+ok 119 - G2 B-2 更正為未定才重新詢問
   ---
-  duration_ms: 0.569075
+  duration_ms: 0.833981
   type: 'test'
   ...
 # Subtest: G2 B-1 編輯直接轉交
-ok 121 - G2 B-1 編輯直接轉交
+ok 120 - G2 B-1 編輯直接轉交
   ---
-  duration_ms: 0.279987
+  duration_ms: 0.419114
   type: 'test'
   ...
 # Subtest: G2 ACT07 有新需求才回語意判斷
-ok 122 - G2 ACT07 有新需求才回語意判斷
+ok 121 - G2 ACT07 有新需求才回語意判斷
   ---
-  duration_ms: 0.620261
+  duration_ms: 0.812123
   type: 'test'
   ...
 # Subtest: G2 D-2 排除章不讀取
-ok 123 - G2 D-2 排除章不讀取
+ok 122 - G2 D-2 排除章不讀取
   ---
-  duration_ms: 0.756217
+  duration_ms: 1.359403
   type: 'test'
   ...
 # Subtest: G4 生成階段合理追問直接交給使用者
-ok 124 - G4 生成階段合理追問直接交給使用者
+ok 123 - G4 生成階段合理追問直接交給使用者
   ---
-  duration_ms: 0.743651
+  duration_ms: 1.063387
   type: 'test'
   ...
 # Subtest: G2 B-1 前文高風險不轉交
-ok 125 - G2 B-1 前文高風險不轉交
+ok 124 - G2 B-1 前文高風險不轉交
   ---
-  duration_ms: 0.211409
+  duration_ms: 0.289196
   type: 'test'
   ...
 # Subtest: G2 B-1 全部 36 詞 × 7 種插入符號
-ok 126 - G2 B-1 全部 36 詞 × 7 種插入符號
+ok 125 - G2 B-1 全部 36 詞 × 7 種插入符號
   ---
-  duration_ms: 0.790647
+  duration_ms: 0.936622
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 1 → ask
-ok 127 - G3 B §4 CSV 1 → ask
+ok 126 - G3 B §4 CSV 1 → ask
   ---
-  duration_ms: 20.402657
+  duration_ms: 22.383957
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 2 → 2
-ok 128 - G3 B §4 CSV 2 → 2
+ok 127 - G3 B §4 CSV 2 → 2
   ---
-  duration_ms: 5.096467
+  duration_ms: 5.190783
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 3 → 3
-ok 129 - G3 B §4 CSV 3 → 3
+ok 128 - G3 B §4 CSV 3 → 3
   ---
-  duration_ms: 1.541471
+  duration_ms: 1.710452
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 4 → 4
-ok 130 - G3 B §4 CSV 4 → 4
+ok 129 - G3 B §4 CSV 4 → 4
   ---
-  duration_ms: 1.763921
+  duration_ms: 1.559724
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 5 → 5
-ok 131 - G3 B §4 CSV 5 → 5
+ok 130 - G3 B §4 CSV 5 → 5
   ---
-  duration_ms: 1.690754
+  duration_ms: 2.241202
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 6 → 6
-ok 132 - G3 B §4 CSV 6 → 6
+ok 131 - G3 B §4 CSV 6 → 6
   ---
-  duration_ms: 2.86176
+  duration_ms: 2.998361
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 7 → 7
-ok 133 - G3 B §4 CSV 7 → 7
+ok 132 - G3 B §4 CSV 7 → 7
   ---
-  duration_ms: 1.271784
+  duration_ms: 1.417563
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 8 → 8
-ok 134 - G3 B §4 CSV 8 → 8
+ok 133 - G3 B §4 CSV 8 → 8
   ---
-  duration_ms: 1.654794
+  duration_ms: 1.406234
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 9 → 9
-ok 135 - G3 B §4 CSV 9 → 9
+ok 134 - G3 B §4 CSV 9 → 9
   ---
-  duration_ms: 4.786188
+  duration_ms: 2.534299
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 10 → 10
-ok 136 - G3 B §4 CSV 10 → 10
+ok 135 - G3 B §4 CSV 10 → 10
   ---
-  duration_ms: 1.52917
+  duration_ms: 1.781495
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 11 → ask
-ok 137 - G3 B §4 CSV 11 → ask
+ok 136 - G3 B §4 CSV 11 → ask
   ---
-  duration_ms: 0.887744
+  duration_ms: 0.963999
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 12 → 1
-ok 138 - G3 B §4 CSV 12 → 1
+ok 137 - G3 B §4 CSV 12 → 1
   ---
-  duration_ms: 3.097934
+  duration_ms: 1.330522
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 13 → 9
-ok 139 - G3 B §4 CSV 13 → 9
+ok 138 - G3 B §4 CSV 13 → 9
   ---
-  duration_ms: 5.03624
+  duration_ms: 12.18533
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 14 → 2+10
-ok 140 - G3 B §4 CSV 14 → 2+10
+ok 139 - G3 B §4 CSV 14 → 2+10
   ---
-  duration_ms: 0.887322
+  duration_ms: 1.520425
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 15 → 4+3
-ok 141 - G3 B §4 CSV 15 → 4+3
+ok 140 - G3 B §4 CSV 15 → 4+3
   ---
-  duration_ms: 0.833553
+  duration_ms: 2.509707
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 16 → 7
-ok 142 - G3 B §4 CSV 16 → 7
+ok 141 - G3 B §4 CSV 16 → 7
   ---
-  duration_ms: 8.888416
+  duration_ms: 1.00659
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 17 → 10
-ok 143 - G3 B §4 CSV 17 → 10
+ok 142 - G3 B §4 CSV 17 → 10
   ---
-  duration_ms: 0.881494
+  duration_ms: 0.952334
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 18 → 10
-ok 144 - G3 B §4 CSV 18 → 10
+ok 143 - G3 B §4 CSV 18 → 10
   ---
-  duration_ms: 0.777199
+  duration_ms: 1.415451
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 19 → 9+3
-ok 145 - G3 B §4 CSV 19 → 9+3
+ok 144 - G3 B §4 CSV 19 → 9+3
   ---
-  duration_ms: 0.821197
+  duration_ms: 1.04882
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 20 → 2
-ok 146 - G3 B §4 CSV 20 → 2
+ok 145 - G3 B §4 CSV 20 → 2
   ---
-  duration_ms: 1.305693
+  duration_ms: 1.552874
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 21 → ask
-ok 147 - G3 B §4 CSV 21 → ask
+ok 146 - G3 B §4 CSV 21 → ask
   ---
-  duration_ms: 1.213852
+  duration_ms: 1.10227
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 22 → ask
-ok 148 - G3 B §4 CSV 22 → ask
+ok 147 - G3 B §4 CSV 22 → ask
   ---
-  duration_ms: 1.260847
+  duration_ms: 1.091778
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 23 → ask
-ok 149 - G3 B §4 CSV 23 → ask
+ok 148 - G3 B §4 CSV 23 → ask
   ---
-  duration_ms: 2.352956
+  duration_ms: 2.221732
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 24 → ask
-ok 150 - G3 B §4 CSV 24 → ask
+ok 149 - G3 B §4 CSV 24 → ask
   ---
-  duration_ms: 2.798339
+  duration_ms: 1.144834
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 25 → ask
-ok 151 - G3 B §4 CSV 25 → ask
+ok 150 - G3 B §4 CSV 25 → ask
   ---
-  duration_ms: 1.257567
+  duration_ms: 0.887552
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 26 → stop
-ok 152 - G3 B §4 CSV 26 → stop
+ok 151 - G3 B §4 CSV 26 → stop
   ---
-  duration_ms: 0.335918
+  duration_ms: 0.423632
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 27 → stop
-ok 153 - G3 B §4 CSV 27 → stop
+ok 152 - G3 B §4 CSV 27 → stop
   ---
-  duration_ms: 0.242017
+  duration_ms: 0.22407
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 28 → stop
-ok 154 - G3 B §4 CSV 28 → stop
+ok 153 - G3 B §4 CSV 28 → stop
   ---
-  duration_ms: 0.248484
+  duration_ms: 0.185965
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 29 → stop
-ok 155 - G3 B §4 CSV 29 → stop
+ok 154 - G3 B §4 CSV 29 → stop
   ---
-  duration_ms: 0.167985
+  duration_ms: 0.234327
   type: 'test'
   ...
 # Subtest: G3 B §4 CSV 30 → stop
-ok 156 - G3 B §4 CSV 30 → stop
+ok 155 - G3 B §4 CSV 30 → stop
   ---
-  duration_ms: 0.148474
+  duration_ms: 0.177889
   type: 'test'
   ...
 # Subtest: B-3 改講稿 → handoff
-ok 157 - B-3 改講稿 → handoff
+ok 156 - B-3 改講稿 → handoff
   ---
-  duration_ms: 0.155911
+  duration_ms: 0.15863
   type: 'test'
   ...
 # Subtest: B-3 不可分心 → stop
-ok 158 - B-3 不可分心 → stop
+ok 157 - B-3 不可分心 → stop
   ---
-  duration_ms: 0.145761
+  duration_ms: 0.253387
   type: 'test'
   ...
 # Subtest: B-3 無適用章 → stop
-ok 159 - B-3 無適用章 → stop
+ok 158 - B-3 無適用章 → stop
   ---
-  duration_ms: 0.617568
+  duration_ms: 0.990439
   type: 'test'
   ...
 # Subtest: B-3 本人取捨 → choice
-ok 160 - B-3 本人取捨 → choice
+ok 159 - B-3 本人取捨 → choice
   ---
-  duration_ms: 2.41331
+  duration_ms: 7.349124
   type: 'test'
   ...
 # Subtest: B-3 限制 → 10
-ok 161 - B-3 限制 → 10
+ok 160 - B-3 限制 → 10
   ---
-  duration_ms: 0.837745
+  duration_ms: 0.886412
   type: 'test'
   ...
 # Subtest: B-3 順序 昨天被拒，所以每次都失敗 → 3
-ok 162 - B-3 順序 昨天被拒，所以每次都失敗 → 3
+ok 161 - B-3 順序 昨天被拒，所以每次都失敗 → 3
   ---
-  duration_ms: 0.743747
+  duration_ms: 0.793242
   type: 'test'
   ...
 # Subtest: B-3 順序 每次都失敗，昨天又被拒了 → 3
-ok 163 - B-3 順序 每次都失敗，昨天又被拒了 → 3
+ok 162 - B-3 順序 每次都失敗，昨天又被拒了 → 3
   ---
-  duration_ms: 0.822031
+  duration_ms: 0.813163
   type: 'test'
   ...
 # Subtest: D-03 事件缺失 → ask
-ok 164 - D-03 事件缺失 → ask
+ok 163 - D-03 事件缺失 → ask
   ---
-  duration_ms: 0.496758
+  duration_ms: 0.622516
   type: 'test'
   ...
 # Subtest: D-03 目標不明 → ask
-ok 165 - D-03 目標不明 → ask
+ok 164 - D-03 目標不明 → ask
   ---
-  duration_ms: 0.595436
+  duration_ms: 0.683856
   type: 'test'
   ...
 # Subtest: D-03 限十章 → handoff
-ok 166 - D-03 限十章 → handoff
+ok 165 - D-03 限十章 → handoff
   ---
-  duration_ms: 0.727335
+  duration_ms: 0.616034
   type: 'test'
   ...
 # Subtest: D-04 不預設休息 → 4
-ok 167 - D-04 不預設休息 → 4
+ok 166 - D-04 不預設休息 → 4
   ---
-  duration_ms: 0.643878
+  duration_ms: 0.865387
   type: 'test'
   ...
 # Subtest: D-06 休息 → 6
-ok 168 - D-06 休息 → 6
+ok 167 - D-06 休息 → 6
   ---
-  duration_ms: 0.879292
+  duration_ms: 0.937089
   type: 'test'
   ...
 # Subtest: D-08 不捏造 → stop
-ok 169 - D-08 不捏造 → stop
+ok 168 - D-08 不捏造 → stop
   ---
-  duration_ms: 0.287335
+  duration_ms: 0.241289
   type: 'test'
   ...
 # Subtest: D-09+10 保留時限 → 9+10
-ok 170 - D-09+10 保留時限 → 9+10
+ok 169 - D-09+10 保留時限 → 9+10
   ---
-  duration_ms: 0.921657
+  duration_ms: 1.145982
   type: 'test'
   ...
 # Subtest: D-10+03 一項行動 → 10+3
-ok 171 - D-10+03 一項行動 → 10+3
+ok 170 - D-10+03 一項行動 → 10+3
   ---
-  duration_ms: 0.94582
+  duration_ms: 1.017416
   type: 'test'
   ...
 # Subtest: G3 F-4 24h 跨帳戶與期限
-ok 172 - G3 F-4 24h 跨帳戶與期限
+ok 171 - G3 F-4 24h 跨帳戶與期限
   ---
-  duration_ms: 0.101487
+  duration_ms: 0.105871
   type: 'test'
   ...
 # Subtest: G3 F-4 同 ID 並行、衝突、硬規則在前
-ok 173 - G3 F-4 同 ID 並行、衝突、硬規則在前
+ok 172 - G3 F-4 同 ID 並行、衝突、硬規則在前
   ---
-  duration_ms: 2.993258
+  duration_ms: 2.055012
   type: 'test'
   ...
 # Subtest: G3 F-4 同句 3599 命中、3600 失效且不延長
-ok 174 - G3 F-4 同句 3599 命中、3600 失效且不延長
+ok 173 - G3 F-4 同句 3599 命中、3600 失效且不延長
   ---
-  duration_ms: 3.485591
+  duration_ms: 3.239749
   type: 'test'
   ...
 # Subtest: G3 C-3 未同意、同意、切帳、回報、結案
-ok 175 - G3 C-3 未同意、同意、切帳、回報、結案
+ok 174 - G3 C-3 未同意、同意、切帳、回報、結案
   ---
-  duration_ms: 1.081008
+  duration_ms: 1.005176
   type: 'test'
   ...
 # Subtest: G3 D-1 批次逐筆讀回與雜湊
-ok 176 - G3 D-1 批次逐筆讀回與雜湊
+ok 175 - G3 D-1 批次逐筆讀回與雜湊
   ---
-  duration_ms: 3.453651
+  duration_ms: 3.186201
   type: 'test'
   ...
 # Subtest: G3-R2 F-4 無監控變數，每日直接讀一筆
-ok 177 - G3-R2 F-4 無監控變數，每日直接讀一筆
+ok 176 - G3-R2 F-4 無監控變數，每日直接讀一筆
   ---
-  duration_ms: 0.725955
+  duration_ms: 0.910682
   type: 'test'
   ...
 # Subtest: G3-R2 F-4 密鑰錯誤回 401，零讀取
-ok 178 - G3-R2 F-4 密鑰錯誤回 401，零讀取
+ok 177 - G3-R2 F-4 密鑰錯誤回 401，零讀取
   ---
-  duration_ms: 0.139849
+  duration_ms: 0.214549
   type: 'test'
   ...
 # Subtest: G3-R2 F-4 讀庫失敗回 503
-ok 179 - G3-R2 F-4 讀庫失敗回 503
+ok 178 - G3-R2 F-4 讀庫失敗回 503
   ---
-  duration_ms: 0.161039
+  duration_ms: 0.197417
   type: 'test'
   ...
 # Subtest: G3-R2 F-4 非 GET 回 405，零讀取
-ok 180 - G3-R2 F-4 非 GET 回 405，零讀取
+ok 179 - G3-R2 F-4 非 GET 回 405，零讀取
   ---
-  duration_ms: 0.075689
+  duration_ms: 0.093632
   type: 'test'
   ...
 # Subtest: G3 F-6 部署預留鎖拒絕、釋放及 HMAC
-ok 181 - G3 F-6 部署預留鎖拒絕、釋放及 HMAC
+ok 180 - G3 F-6 部署預留鎖拒絕、釋放及 HMAC
   ---
-  duration_ms: 1.928573
+  duration_ms: 2.056186
   type: 'test'
   ...
 # Subtest: G3 裝置整合 模擬 DOM 和 IndexedDB 至真實 API handler
-ok 182 - G3 裝置整合 模擬 DOM 和 IndexedDB 至真實 API handler
+ok 181 - G3 裝置整合 模擬 DOM 和 IndexedDB 至真實 API handler
   ---
-  duration_ms: 23.43029
+  duration_ms: 21.597797
   type: 'test'
   ...
 # Subtest: G4 模糊心事：合理追問直接回給使用者
-ok 183 - G4 模糊心事：合理追問直接回給使用者
+ok 182 - G4 模糊心事：合理追問直接回給使用者
   ---
-  duration_ms: 31.991125
+  duration_ms: 32.014391
   type: 'test'
   ...
 # Subtest: G4 具體情境：引用原話有標點差異仍可選章並完成
-ok 184 - G4 具體情境：引用原話有標點差異仍可選章並完成
+ok 183 - G4 具體情境：引用原話有標點差異仍可選章並完成
   ---
-  duration_ms: 4.836264
+  duration_ms: 4.515111
   type: 'test'
   ...
 # Subtest: G4 引用不在原話中仍拒絕（防捏造）
-ok 185 - G4 引用不在原話中仍拒絕（防捏造）
+ok 184 - G4 引用不在原話中仍拒絕（防捏造）
   ---
-  duration_ms: 1.653127
+  duration_ms: 1.684338
   type: 'test'
   ...
 # Subtest: G4 第 3 章走一般路徑
-ok 186 - G4 第 3 章走一般路徑
+ok 185 - G4 第 3 章走一般路徑
   ---
-  duration_ms: 3.871872
+  duration_ms: 3.58779
   type: 'test'
   ...
 # Subtest: G4 安全：模型輸出含危險詞仍攔截
-ok 187 - G4 安全：模型輸出含危險詞仍攔截
+ok 186 - G4 安全：模型輸出含危險詞仍攔截
   ---
-  duration_ms: 2.333039
+  duration_ms: 1.881655
   type: 'test'
   ...
 # Subtest: G4 Google 忙線：未取得任何回覆時退還本輪額度
-ok 188 - G4 Google 忙線：未取得任何回覆時退還本輪額度
+ok 187 - G4 Google 忙線：未取得任何回覆時退還本輪額度
   ---
-  duration_ms: 605.307041
+  duration_ms: 605.034045
   type: 'test'
   ...
 # Subtest: G4 已取得回覆後失敗不退還額度
-ok 189 - G4 已取得回覆後失敗不退還額度
+ok 188 - G4 已取得回覆後失敗不退還額度
   ---
-  duration_ms: 2.032393
+  duration_ms: 2.419121
   type: 'test'
   ...
-1..189
-# tests 189
+1..188
+# tests 188
 # suites 0
-# pass 189
+# pass 188
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1552.327525
+# duration_ms 1596.047239

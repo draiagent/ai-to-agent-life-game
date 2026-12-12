@@ -93,7 +93,7 @@ async function simulate(t,sequence,body=post(story).body,opts={}){
     assert.equal(data.store,false);
     assert.equal(data.model,env.GEMINI_MODEL);
     assert.equal(JSON.parse(data.input).情境.current,body.text);
-    assert.deepEqual(data.generation_config,{max_output_tokens:data.response_format.schema.properties.skills?300:350,thinking_level:'minimal'});
+    assert.deepEqual(data.generation_config,{max_output_tokens:data.response_format.schema.properties.skills?300:400,thinking_level:'minimal'});
   }
   return {...result.body,db};
 }
@@ -134,7 +134,7 @@ for(const [code,seq,body,opts] of [
   ['HASH04',[select],undefined,{badHash:true}],
   // G4: SKILL04 per-chapter keyword acceptance removed.
   ['MERGE05',[select,{},{}]],
-  ['CHECK06',[select,...Array(2).fill({...answer,observation:'沒有問號'})]],
+  // G4.2: malformed observation is dropped; CHECK06 has no remaining structural trigger.
   ['SYS06',[],undefined,{deny:true}]
 ]){
   test('G2 C-1 '+code,async t=>{

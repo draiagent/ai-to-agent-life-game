@@ -76,6 +76,7 @@ export function start(root,apikey){
       await store.update(row,text);
       display(await store.load(owner));
     }
+    if(x.kind==='blocked'&&x.diagnostic==='QUOTA')return '今天的 AI 使用次數已用完，明天會自動恢復。';
     if(x.kind==='blocked')return '這次沒有順利完成，請換個說法或稍後再試。\n（代碼：'+[x.code,x.diagnostic,x.error].filter(Boolean).join(' / ')+'）';
     return [(x.skills||[]).map(s=>'【'+s.title+'】').join(''),x.insight,x.action&&'今天的小行動：'+x.action,x.observation,
       x.question,x.kind!=='answer'&&x.message,x.diagnostic==='裝置快取'&&'（沿用一小時內的相同回答，未再呼叫 AI）'].filter(Boolean).join('\n');

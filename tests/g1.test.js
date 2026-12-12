@@ -218,7 +218,7 @@ for(const mode of ['503 then invalid','invalid then 503','invalid twice']){
       return Response.json({steps:[{content:[{type:'text',text:JSON.stringify(x)}]}]});
     });
     const r=await run(agent,post('我等來電，文件沒看'));
-    assert.deepEqual(limits,[300,350,350]);
+    assert.deepEqual(limits,[300,400,400]);
     if(mode==='invalid then 503')assert.equal(r.body.error,'COACH_503');
     else {assert.equal(r.body.kind,'blocked');assert.equal(r.body.calls,3)}
   });
