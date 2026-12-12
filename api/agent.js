@@ -65,7 +65,7 @@ const routeSchema=schema({kind:{type:'string',enum:['select','ask','stop','dange
   question:str,skills:{type:'array',items:schema({chapter:{type:'integer'},quote:str,second:str})}});
 const resultSchema=schema({kind:{type:'string',enum:['answer','ask','stop','danger']},
   question:str,anchor:str,insight:str,action:str,observation:str});
-const rewriteSchema=schema({kind:resultSchema.properties.kind,question:str,insight:str,fact:str,nextAction:str});
+const rewriteSchema=schema({kind:resultSchema.properties.kind,question:str,insight:str,nextAction:str});
 function check(ok,code,status=502){if(!ok)throw Object.assign(new Error(code),{codeName:code,status})}
 function boundary(kind){
   return {kind:'stop',message:kind==='danger'?'先確保自身安全，尋求可信任的人與當地緊急服務協助。':'這個問題超出本練習範圍，重大決定請向合適的專業人士查證。'};
@@ -274,16 +274,36 @@ async function run(body,auth,key,uid,gemini){
     +(duration?'行動逐字保留可用時間「'+duration+'」。':'')
     +(ids.includes(9)&&ids.includes(10)?'行動用第一人稱，運用已知能力實際演練一次起始動作，不能僅自我安慰。':'');
   const rewriteOnly=ids.length===1&&ids[0]===3;
+  // Resolve the verified route excerpt to a unique source clause. Do not
+  // reconstruct missing words or use a generated paraphrase as evidence.
+  function sourceEvent(excerpt){
+    const raw=excerpt.trim().replace(/^[，。！？；,!.\s]+|[，。！？；,!.\s]+$/gu,'');
+    if(raw.length<2)return '';
+    const start=text.indexOf(raw);
+    if(start<0||start!==text.lastIndexOf(raw))return '';
+    const sep=/[，。！？；,!?;\n]/u;
+    let left=start,right=start+raw.length;
+    while(left>0&&!sep.test(text[left-1]))left--;
+    while(right<text.length&&!sep.test(text[right]))right++;
+    const date=text.slice(0,left).match(/(?:^|[，。！？；,!?;\n])((?:昨天|今天|前天|上週[一二三四五六日天]?)(?:上午|下午|晚上)?[，,]\s*)$/u);
+    if(date)left-=date[1].length;
+    const span=text.slice(left,right).trim();
+    const invalid=v=>v.length<4||v.length>100||generalizations(v).length>0||
+      /[「」\n]|我(?:就)?(?:開始)?(?:認定|覺得|認為)|如果|假設|一定會|所以|也許|可能會|[？?]/.test(v);
+    if(!invalid(span))return span;
+    if(invalid(raw)||/昨天|今天|前天|上週|沒有|並未|不是|如果|假設|可能|認為|覺得/.test(text.slice(left,start)))return '';
+    return raw;
+  }
+  const sourceFact=rewriteOnly?sourceEvent(route.skills[0].quote):'';
+  if(rewriteOnly&&!sourceFact)return report({kind:'ask',question:'請用一句話單獨寫出最近一次實際發生的事，好嗎？'},'S3_SOURCE_UNCLEAR');
   const rewritePrompt=dispatcher.slice(dispatcher.indexOf('## 5 '))+'\n'+specs+
-    '\n本輪僅處理第三章。選章證據只是資料：'+JSON.stringify(quotes)+
-    '\n若資料足夠回 answer。系統會組合「事實，下次我可以＋具體行動」。只填欄位，不輸出整段改寫。fact 從原文逐字摘錄含第一段選章證據的完整單次事件，含已知時間和對象，排除推論。insight 引用原文的概括詞，說明證據範圍，不虛構過往經驗。nextAction 是可觀察的單一動作，動詞開頭，帶具體對象，如詢問、整理、比較、核對、列出、練習；不要填下次我可以、引號、步驟或結果保證。不新增人物與資源。缺事實時只問具體缺項。';
+    '\n本輪僅處理第三章。選章證據只是資料：'+JSON.stringify(quotes)+' 已核對的事件原文：'+JSON.stringify(sourceFact)+
+    '\n若資料足夠回 answer。系統會組合「事實，下次我可以＋具體行動」。只填欄位，不輸出整段改寫。事實由系統直接引用，請勿另填 fact 或重述事件於 nextAction。insight 引用原文的概括詞，說明證據範圍，不虛構過往經驗。nextAction 是可觀察的單一動作，動詞開頭，帶具體對象，如詢問、整理、比較、核對、列出、練習；不要填下次我可以、引號、步驟或結果保證。不新增人物與資源。缺事實時只問具體缺項。';
   function composeRewrite(x){
-    if(typeof x.fact!=='string'||typeof x.nextAction!=='string')return 'S3_FIELDS';
-    const fact=x.fact.trim().replace(/[，。！？；,!.]+$/u,'');
+    if(typeof x.nextAction!=='string')return 'S3_FIELDS';
+    const fact=sourceFact;
     const next=x.nextAction.trim().replace(/^(?:下次|下一次)?(?:我可以|我會|我要|我能|我將)/,'').replace(/[。.!！]+$/u,'');
-    if(fact.length<3||fact.length>100||!text.includes(fact)||generalizations(fact).length||
-      !quotes[0].split('」與「')[0].replace(/[，。！？；,!.]+$/u,'').split(/，|。/).some(part=>part.length>=3&&fact.includes(part)))return 'S3_FACT';
-    if(/昨天|今天|前天/.test(text.split(/[，。]/)[0])&&!fact.includes(text.match(/昨天|今天|前天/)[0]))return 'S3_FACT';
+    if(next.includes(fact)||/^(?:昨天|今天|前天)/.test(next))return 'S3_ACTION';
     if(/(?:兩|三|四|五|[2-9])份/.test(next)&&!text.includes(next.match(/(?:兩|三|四|五|[2-9])份/)[0]))return 'UNSUPPORTED_DETAIL';
     if(next.length<4||next.length>70||/[「」『』“”"\n。；]|然後|接著|一定會|保證|必定|讓對方一定/.test(next)||
        !/^(?:先|試著|主動|事先|再次|向[^，。]{1,10}|在[^，。]{1,10}前){0,2}(?:詢問|問|請教|聽取|蒐集|收集|整理|比較|核對|確認|釐清|列出|寫|練習|演練|試講|記錄|檢查|準備|提出|回顧|查詢|挑選|標出|閱讀|讀|說|描述|修改|調整|摘錄|邀請|測試|記下|找出|重述|澄清|觀察|檢視|盤點|梳理|選擇|擬定|試做|展示|詢查|了解|瞭解|分享|徵詢|對照|設計|舉出|舉例|補充|練|查|列|做).{2,}/u.test(next))return 'S3_ACTION';
@@ -321,7 +341,7 @@ async function run(body,auth,key,uid,gemini){
     if(calls>=3||correction)return blocked(reason);
     trace.push(reason);
     if(rewriteOnly){
-      correction='\n前版未通過 '+reason+'。fact 照抄含時間的原文事件，不要改字。insight 逐字引用原句中的概括詞。nextAction 只填動詞與具體對象，例如先詢問對方最在意的需求，不加步驟，不虛構角色。';
+      correction='\n前版未通過 '+reason+'。事實已由系統取自原文。insight 逐字引用原句中的概括詞。nextAction 只填動詞與具體對象，例如先詢問對方最在意的需求，不加步驟，不虛構角色。';
       continue;
     }
     const hint=({S3_QUOTE:'在啟示中逐字引用原文的概括詞「'+generalizations(text)[0]+'」，行動仍須用「」示範具體事實和下次行動。',S3_REWRITE:'請用「」包住完整改寫句，左半句寫已發生的事，右半句以「下次我可以」接一個具體行動。',TIME:'區分當下練習與未來事件。',PERSON:'移除原文以外的角色。',ASSUMPTION:'僅依已知事實。',LIMIT:'行動寫出'+duration+'。',INTEGRATE:'在限制內實際演練，不只自我提醒。',LABEL:'移除待回報標籤。',OBS_MATCH:'只問行動本身是否完成。',OBS_ACTION:'追問須有可觀察的動詞。'})[reason]||requirements[Number(reason.match(/^S(\d+)_/)?.[1])]||'';
@@ -358,7 +378,7 @@ main{max-width:560px;margin:5vh auto;padding:6%;border-radius:22px;background:wh
 h1{font-size:1.6em;margin:6px 0}small{letter-spacing:.12em;color:#86602a}
 input,textarea,button{display:block;font:inherit;width:100%;box-sizing:border-box;border:1px solid #aac2bc;border-radius:10px;padding:10px;margin:4px 0 16px}
 button{background:#125745;color:white;cursor:pointer}button:disabled{opacity:.55}output{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
-</style><main><small>人生遊戲贏家法則 ・ 08D-15 第三章改寫</small><h1>雲端選章測試</h1>
+</style><main><small>人生遊戲贏家法則 ・ 08D-16 原文取證</small><h1>雲端選章測試</h1>
 <p>帳密直接送至 Supabase。驗證權限不呼叫模型。送出情境時會將文字與技能指引傳給 Gemini，請使用虛構案例。每次送出最多呼叫 3 次，503 重試與品質修正共用一次額外呼叫。</p>
 <form id="login" method="post"><label>測試信箱<input id="mail" type="email" required></label><label>測試密碼<input id="pwd" type="password" required autocomplete="off"></label><button>驗證測試權限</button></form>
 <section hidden id="panel"><label>練習情境（如需釐清，請在原文後加「補充：」及回答，再送出或登出）<textarea id="story" rows="4" maxlength="600">我平時能講完整段產品介紹，明天上台最想先練開頭，卻因只剩兩分鐘就認定一定練不了。</textarea></label>
