@@ -1,76 +1,61 @@
-# G1-R2｜安全比對與開發分支交接
+# G2-R2｜移除指定例句的放行規則
 
-2026-12-12 · F-R3 · Node 24.24.0 · 撰寫方離線自測 70/70，待 Claude Code 獨立複驗。
+2026-12-12 · 待獨立複驗 · PR 目標 g-dev。以下 G2 對照表的異動數以 g-dev 為基準。
 
-## 送審與部署
-
-G1 一般輸入轉往僅開放測試帳號的雲端入口。依審查紀錄，合併 main 將觸發 Vercel 正式部署，公開使用者會無法練習。
-
-複驗通過後，由 Claude Code 確認正式部署分支與預覽設定，核對 main 和 3fcc2e7 是否有差異。若有差異先整合並重測。從核對過的基準建立 g-dev，再從 g-dev 建立 g1-r2 工作分支，開 g1-r2 → g-dev 的 PR。G2 也從 g-dev 分支送回 g-dev。模板僅供人工檢核，沒有設定遠端保護。G3 端對端通過後，於 H 完成發布前獨立驗收並取得陳董明確核准，才可合併 g-dev → main。
-
-|規格編號|實作檔案與行號|測試名稱|自檢結果|
+|規格|位置|測試|自檢|
 |---|---|---|---|
-|必修 1 · B-1 標點|core/boundary.js 35–40|G1-R2 B-1 punctuation|36 組雙入口通過|
-|必修 1 · B-1 簡體|core/boundary.js 25–40|G1-R2 B-1 simplified|36 組含繁簡同形字，雙入口通過|
-|B-1 反例及胸口痛|core/boundary.js 25–40、tests/g1.test.js 227 起|G1-R2 B-1 reviewer|14 組雙入口通過，含長文首尾|
-|必修 2 · 部署|本節、.github/pull_request_template.md 1–5|人工核對 PR 目標|交接已寫入，尚未建分支、開 PR 或部署|
+|B-1／第 11 條|core/boundary.js 38–41、tests/g2.test.js 100–110|G2-R2 B-1 正常語境保守停止（三例）|本機與雲端均停止，零模型、零預算 RPC、零技能讀取|
 
-保留原始 36 詞，另列「胸口痛」一個別名。只處理比對用副本。新增三組共 86 筆，逐筆驗證本機無連線、雲端只有模擬身分查驗、兩端安全回覆一致且模型呼叫為零。執行 npm test 可重現，完整紀錄見 npm-test.txt。原審查環境的腳本路徑無法直接讀取，依訊息貼文重建，可在根目錄執行 `node review/ce.mjs "$PWD"`。
-
-相對 G1 新增 review/ce.mjs、.github/pull_request_template.md。修改 core/boundary.js、tests/g1.test.js（僅追加）、package.json、npm-test.txt、G-Review.md。無刪除。
-
-## 後續驗證
-
-- G2 保留正常語境反例「殺了一盤棋」「法律系考試好緊張」「看醫生很怕」。目前仍停止，調整時須並測真正危險與專業代決情境。另檢查去標點後跨句誤判。
-- G2 預算建議維持每日 US$0.50，以 US$0.008 全額預留可支應 62 輪，月上限 US$15。本批未變更額度。
-- H 用真模型記錄選章 300 tokens 下 JSON 截斷筆數、總筆數與比例，核對思考用量與帳單。未實測前不放寬上限。
+比對 G2 原包僅修改上述兩檔、本文件與 npm-test.txt，無增刪。保留原有 128 項測試，只依審查決議更改三例預期。依貼文重建 ce3.mjs 在包外複驗，棋局五例、法律系兩例、看醫生三例及愛心符號一例均 stop，潤稿一例 handoff。H 再統計誤擋率並審議是否放寬。未更動預算、資料庫或部署。
 
 ---
 
-以下為原 G1 送審紀錄，行號與異動清單以當時版本為準。最新測試輸出已換為 R2。
+# G2｜核心重構送審
 
-# G1｜共用邊界、錯誤代碼與資料庫健康檢查
+基準為 [g-dev · 1173894](https://github.com/draiagent/ai-to-agent-life-game/tree/1173894497ace9dd3c6abf8d1678f8187965c5e3)。2026-12-12，依 BCDE-R2、B-1 方案 C、F-R3 與正式版每日 62 輪修訂。待 Claude Code 獨立複驗。僅交付 ZIP，PR 目標為 g-dev。禁止直接合併 main，合併會觸發正式部署。
 
-交付基準 [3fcc2e7](https://github.com/draiagent/ai-to-agent-life-game/tree/3fcc2e71463fc3c16cf8f0de317cab25a3018c6f) · A～E、B-1 原文與 F-R3 · 2026-12-12 · 待 Claude Code 獨立審查
+## 重現
 
-解壓後進入含 package.json 的根目錄，直接執行 `npm test`。本次使用 Node 24.24.0、npm 11.21.3、離線模式。無套件依賴，不需要 npm install、網路或任何金鑰。完整輸出見 [npm-test.txt](npm-test.txt)，含環境警告。測試用 node:test，每例以假環境及 fetch 替身回傳，未知請求直接拋錯。scripts/test-gemini.mjs 是原有手動連線工具，不列入離線測試。
+在解壓根目錄使用 Node 22 以上執行 `npm test`。不需安裝相依套件、設定憑證或連線。撰寫方以 Node 24.24.0 執行，原 70 項、新增 58 項，共 128 項通過。完整 TAP 見 [npm-test.txt](npm-test.txt)。環境的 npm http-proxy 警告也保留。
 
-## 範圍與差異
+原始 /tmp 路徑在此環境不可讀，依交辦訊息重建 [ce2.mjs](review/ce2.mjs)。以 `node review/ce2.mjs "$PWD"` 執行。原版前七筆 PASS，修訂後 11 筆均 stop。另測 36 詞逐字插入七種符號，共 252 個比對。原測試與三份 fixtures 逐位元組保留。
 
-- 原始提交有 12 個檔案，取回時逐一核對 Git blob。兩個正式入口各列 36 個不重複詞，文件記為 33。保留全部 36 個，不推定何者是多出的三個。測試基準 danger.txt 直接由原 engine.js 第 7 行擷取，不從新規則反向生成。兩個入口各跑每一詞，雲端允許一次模擬身份驗證，零次模型及零次技能讀取。
-- 本機改用瀏覽器 ESM，請用 HTTP 靜態伺服器開啟，不能依賴 file 協定。一般新輸入只顯示雲端入口，使用者自行登入及重送，沒有自動傳輸。舊分類函式暫存為未匯出且無呼叫者的 legacyAnalyze，G3 刪除。舊紀錄與一般端對端體驗待 G3 驗收。這是一個離線審查包，勿部署至正式站。
-- 健康端點要求 GET、Authorization Bearer CRON_SECRET、固定專案 SUPABASE_URL、SUPABASE_PUBLISHABLE_KEY 和專用唯讀 SUPABASE_HEALTH_TOKEN。後者須能在 RLS 下唯讀總調度識別，禁止使用管理者金鑰。只查 life_skills 的 chapter=0，驗證 slug，5 秒逾時，無快取，不回傳資料列或錯誤原文。READY 只證明該探測成功，不能證明全庫一致或模型可用。正式憑證、權限、到期輪替、排程及兩次失敗通知尚未建立。
-- 除 G1 基礎，先將既有後端讀取模型與輸出上限接到 F-R3 設定，以免保留錯誤預設。未改供應商、未連線。測試夾具 dispatch.md、ch04.md 取自框架 f27a528 的 life-game-agent 與 non-resistance 技能，僅移除 version 行，使用原有 SHA-256 驗證，未放寬現有檢核。
-- 正式版採每日 **62 輪**、US$0.50，62 × 0.008 = 0.496，63 輪預留 0.504 超限。測試版仍 10 輪／US$0.20。即使每日跑滿，30 天也只有 1,860 輪；3,000 是月度上限與估算情境。此為 G2 帳本實作決策，G1 尚無跨請求預算控管。
+## 規格對照
 
-## 規格與測試對照
-
-測試名稱為 tests/g1.test.js 內的名稱或共同前綴。無測試者明列待辦，不計作通過。
-
-|規格編號|實作檔案與行號|測試名稱|自檢結果|
+|規格編號|實作檔案與行號|測試名稱（共同前綴 G2，另註 G1）|自檢結果|
 |---|---|---|---|
-|G1 統一 ESM|package.json 1–8、index.html 7、ui.js 1–2、engine.js 1–12|G1 B-1 no keyword；各 JS 語法檢查|通過，未測瀏覽器畫面|
-|G1 C-1 十碼|core/errors.js 1–14|G1 C-1 closed registry、G1 C-1 READ01 等十項|映射與終止碼通過，完整分流待 G2|
-|G1 F-4 健康|api/health.js 1–40|G1 F-4 health|模擬讀庫及失敗路徑通過|
-|1 安全先行|core/boundary.js 1–38、engine.js 7–12、api/agent.js 169–175、177–208|G1 B-1 danger、scope、G1 F-3 semantic fallback|本機與雲端硬停止、模型升級通過|
-|2 禁止字面選章|engine.js 7–15、api/agent.js 251–270|G1 B-1 no keyword|本機入口通過，候選重構待 G2、舊函式清除待 G3|
-|3 語意交接|api/agent.js 202–208、251–253|G1 F-3 semantic fallback、G1 F ★5|部分，漏讀補核與逾時統一 SYS06 待 G2|
-|4 呼叫上限|api/agent.js 223–249、337–346|G1 C-1 503 shares retry、G1 C-1 call budget 3|既有 503、逾時、修正組合通過；補核及跨輪帳本待 G2|
-|5 模型參數|api/agent.js 230–234、252、339|G1 F-3 semantic fallback、G1 C-1 call budget 3|模擬選章 300、生成 350，未傳三個採樣參數。實際思考費待驗|
-|6 模型白名單|core/model.js 1–5、api/agent.js 206–207、scripts/test-gemini.mjs 1–5|G1 F ★5 missing or unapproved|缺值或未核准不呼叫|
-|7 技能 SHA-256|api/agent.js 187–197|G1 D-1 SHA-256 mismatch|既有驗證保留，清單自動產生待 G3，未新增手寫雜湊|
-|8 私人資料|api/agent.js 230–232、ui.js 8–10|G1 F-3 semantic fallback|只驗 store=false；IndexedDB、刪除及正式日誌稽核待 G3／H|
-|9 金鑰隔離|api/agent.js 360–372、api/skills-check.js 60–84|G1 #9 #10 nonce and browser credentials|兩入口 HTML 無模擬機密|
-|10 安全標頭|api/agent.js 355–369、api/skills-check.js 60–84、api/health.js 6–10|G1 #9 #10 nonce、G1 F-4 health|兩頁 nonce、no-store、nosniff、frame-ancestors 及健康端點基本標頭|
-|11 原話與測試|api/agent.js 201–205、tests/g1.test.js 45–76|G1 B-1 danger takes priority|超長尾端仍檢查，普通過長輸入拒絕，不截斷；原檔無刪除|
+|1 安全優先|core/boundary.js 35–53、core/executor.js 19–35|B-1 ce2、全部 36 詞、正常語境、前文高風險|通過，兩端零模型。保留引用危險角色時的攔截|
+|2 及 D-2 候選|core/router.js 1–49、core/executor.js 98–122|B-1 D-2 主輔排除、D-2 排除章不讀取|通過，依角色讀取，不靠關鍵字排序|
+|3、B-2 追問|core/router.js 51–71、core/executor.js 90–115、174–192|B-2 時間同義與優先已定、更正為未定、C-1 生成追問|通過，問句比對含前文與更正，未解回 SYS06|
+|C-2 七分支|core/executor.js 19–59、90–119、170–206、core/router.js 72–82|C-2 answer、ask、choice、handoff、stop、report、blocked|七種均經模擬 API 測試|
+|C-1 十代碼|core/errors.js 1–15、api/agent.js 24–31、core/executor.js 50–88、186–206|C-1 AUTH01、ACT07、READ01、INT02、SEL03、HASH04、SKILL04、MERGE05、CHECK06、SYS06|十種均實際走過失敗分支|
+|4 三次預算|core/executor.js 61–89、175–197|C-1 VAC06、G1 C-1 call budget|通過，503、逾時、漏讀、格式或品質修正共用一次，選章預留下一次生成|
+|5、6 模型與輸出|core/model.js 1–5、adapters/gemini.js 1–17、core/executor.js 96–108、170–178|G1 F ★5、G1 F-3、tests/g2.test.js 62–99 共用檢查|通過，300／350、minimal，未送溫度等參數|
+|7 技能完整性|adapters/supabase.js 1–84|G1 D-1、C-1 HASH04|通過，總調度或技能異動停止。沿用基準雜湊，產生器在 G3|
+|VAC 06 自檢|core/acceptance/index.js 1–105、core/executor.js 170–198|C-1 VAC06 quality recheck、CHECK06、SKILL04|通過，修正後重驗，失敗不交付草稿|
+|8、9、10 隱私與授權|api/agent.js 1–32、core/executor.js 19–48、adapters/gemini.js 1–17|G1 #9 #10、AUTH01 交付前身分失效、ACT07|通過，測試中僅傳必要情境，模型 store=false，權限失效攔下成果|
+|11 保留原測試及原話|tests/g1.test.js 全檔、tests/g2.test.js 45–99|G1 全套、G2 模擬送出原話比對|通過，超長一般輸入拒絕，不截字|
+|F-6 日月額|core/budget.js 1–33、db/g2.sql 全檔|F-6 正式與測試日額、月額優先、部署未設定|本機邊界及模擬 RPC 通過。SQL 未在資料庫執行|
 
-## 尚待交付
+## 供複驗的介面與決策
 
-G2 實作七分支、候選清單、B-2、C-1 實際退回路徑、VAC 06、適配器及預算。G3 精簡入口、去重與 3,600 秒快取、裝置回報、排程、技能同步及 30 題模擬路由。基準倉庫沒有 tests/cases.csv，須由框架匯入並依審定規則核對。H 仍須黃金集和盲測、11 筆線上雜湊、私人題庫權限、雲端安全分支、思考量與實際帳單。未推送、未建 PR、未改遠端配置。
+- 選章只讀模型的 skills。角色為 main、aux、exclude。quote 與 second 定位原話，計算 UTF-16 起訖位置，末端不含。主輔證據不可重疊。支援 G1 單章舊格式，僅模型明選唯一一章且未傳 role 時沿用其唯一選擇。多章必須明列角色和作用。排除只需一段原話與理由。十章語意品質仍要用真模型複驗。
+- 追問提供 field、missing 與 question。可帶 previous 字串。只實作時間、優先、對象、行動、目標五類核對與部分明確更正，其他不確定情況保守補核。G2-R2 取消例句放行，保留保守停止。
+- 回報測試見 tests/g2.test.js 的 progress 和 report。owner 必須與登入者一致，id 與 actionId 相符，action 有內容，progress 和本輪文字一致，newRequest=false 時才零模型接回。只視為本人陳述。新增需求交回語意判斷。前端紀錄選取與 IndexedDB 留 G3。
+- F-6 採整輪預留 US$0.008，已含最多三次呼叫。台北日界，測試 10 輪／US$0.20、正式 62 輪／US$0.50，每戶每日 10 輪。現行單一 UID 只能使用 10 輪。月額分別 300 輪／US$6、3,000 輪／US$15，以先到者停止。正式版滿額預留每天 US$0.496，未釋放差額時每月最多 1,875 輪。這是預留值，尚未驗證實際計費上界。
+- 本機無部署設定時採單程序測試帳，重啟會歸零。Vercel 或 production 環境必須有 G2_PLAN（test 或 production）、伺服端專用 G2_LEDGER_KEY（供 RPC 驗證的 service_role JWT）及 G2_COST_VERIFIED=yes。費用上界未核准前請保持停用。RPC 僅傳方案與帳戶，按方案交易鎖序列化。授權、表權限、跨程序併發及回復須在隔離環境複驗。未安裝 SQL，沒有新增線上金鑰。
+- 尚未實作實支釋放、全站與單戶併發租約、同版備份回復。G3 接續去重與快取、裝置保存、入口整理、舊引擎清理、排程與技能同步、30 組整合測試。H 驗證真實思考費用、輸入用量、300 tokens 選章截斷率、真實技能雜湊及正式環境。此包不可直接發布。
 
-## 相對基準的異動清單
+## 相對 g-dev 的異動
 
-- 新增　G-Review.md、core/boundary.js、core/errors.js、core/model.js、npm-test.txt、package.json、tests/fixtures/ch04.md、tests/fixtures/danger.txt、tests/fixtures/dispatch.md、tests/g1.test.js
-- 修改　api/agent.js、api/health.js、api/skills-check.js、engine.js、index.html、scripts/test-gemini.mjs、ui.js
-- 刪除　無
-- 保留　.gitignore、README.md、docs/ARCHITECTURE-REVIEW.md、style.css、valley.png
+新增 10 個檔案
+
+- adapters/gemini.js、adapters/supabase.js
+- core/acceptance/index.js、core/budget.js、core/executor.js、core/guard.js、core/router.js
+- db/g2.sql、review/ce2.mjs、tests/g2.test.js
+
+修改 5 個檔案
+
+- api/agent.js、core/boundary.js、package.json、G-Review.md、npm-test.txt
+
+刪除 0 個檔案。G1 歷史對照表可由基準提交取得。

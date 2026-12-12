@@ -1,6 +1,6 @@
 {
   "name": "ai-to-agent-life-game",
-  "version": "0.1.0-g1.r2",
+  "version": "0.2.0-g2",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
