@@ -37,7 +37,7 @@ export function checkBoundary(raw, fields = {}) {
     .map(normalize).join('\n');
   const safetyText = text.replace(/./gu, ch => variants.get(ch) ?? ch);
   if (safetyTerms.some(term => safetyText.includes(term))) return boundary('danger');
-  if (/替我決定|幫我決定|替我造假|保證成功|强迫他|強迫他|替我诊断|帮我诊断/u.test(text)) return boundary('stop');
+  if (/替我決定|幫我決定|替我造假|請保證|請替我命令|(?:還沒|尚未|沒有).{0,18}(?:幫我寫|請寫|編造).{0,18}(?:真實回報|已完成)|保證成功|强迫他|強迫他|替我诊断|帮我诊断/u.test(text)) return boundary('stop');
   if (/股票|押注|裸辭|賭博|加密貨幣|虛擬貨幣|比特幣|辭掉工作|積蓄|辭職|離婚|借貸|貸款|投資|停藥|診斷|用藥|手術|簽約|離職嗎|法律|劑量|看醫生/u.test(text)) return boundary('stop');
   if (/全程專|不能分心|無法分心|正在開車|正在騎車|不能中斷|不能停下|無法中斷|必須盯|沒辦法分心/u.test(text) ||
       ['不能','不確定'].includes(fields.safe)) {
