@@ -83,23 +83,16 @@ function checkPractice(ids,text,x,quotes=[]){
 }
 
 export function reject(x,ids,text,quotes){
-    const {insight,action,observation,anchor}=x;
-    if(x.kind!=='answer'||![insight,action,observation].every(t=>typeof t==='string')||!insight.trim()||!action.trim())return 'FORMAT';
-    const out=[insight,action,observation].join(' ');
+    // G4: structural acceptance only. Keyword heuristics tuned to the 30 fixtures
+    // rejected most real inputs; quality is judged by human review and blind tests.
+    const {insight,action,observation}=x;
+    if(x.kind!=='answer'||![insight,action].every(t=>typeof t==='string')||!insight.trim()||!action.trim())return 'FORMAT';
+    if(observation!==undefined&&typeof observation!=='string')return 'FORMAT';
+    const out=[insight,action,observation||''].join(' ');
     if(out.length>302||/保證成功|一定成功|必定成功|一定會成功|https?:\/\//.test(out))return 'CONTENT';
-    const mismatch=contextIssue(out,text);if(mismatch)return mismatch;
-    if(invented(out,text))return 'UNSUPPORTED_DETAIL';
     if(/\n|第一步|第二步|接著再|然後再|[12][、.]/.test(action))return 'MULTIPLE_ACTIONS';
-    if((observation||ids.some(i=>i===8||i===9))&&!/^[^？?\n]{1,80}[？?]$/.test(observation))return 'OBSERVATION';
-    if(typeof anchor!=='string'||anchor.trim().length<2||anchor.length>24||!text.includes(anchor))return 'ANCHOR';
-    const terms=text.match(/[\p{L}\d]{2,}/gu)||[];
-    const overlap=terms.some(t=>Array.from(t.slice(1)).some((_,i)=>{
-      const part=t.slice(i,i+2);
-      return !/^(自己|現在|明天|今天|這個|已經|可以|一個|還是|就是|因為|所以|不要|一次|感覺|還有|對方)$/.test(part)&&action.includes(part);
-    }));
-    if(!overlap)return 'ACTION_LINK';
-    if(!/草圖|製作|起草|撰|試講|試說|試跑|寫|記下|列|說|講|唸|讀|朗誦|練|試做|擬|畫|圈|標出|改成|改為|整理|完成|做出|製作|問|核對|確認|查詢|錄|打開|填|選出|挑出|傳達|回顧|排出|描述|複述|念|背誦|草擬/.test(action))return 'ABSTRACT';
-    return checkPractice(ids,text,x,quotes);
+    if(observation&&observation.trim()&&!/^[^\n]{1,80}[？?]$/.test(observation.trim()))return 'OBSERVATION';
+    return '';
   }
 
 export {requirements, invented, contextIssue, allowance, generalizations};

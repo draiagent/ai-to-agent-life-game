@@ -7,7 +7,7 @@ import {authenticate,expected} from '../adapters/supabase.js';
 import {generate} from '../adapters/gemini.js';
 import {criteria,candidates,questionIssue,reportProgress} from './router.js';
 import {reject,requirements,allowance,generalizations} from './acceptance/index.js';
-import {reserve} from './budget.js';
+import {reserve,release} from './budget.js';
 
 const str={type:'string'};
 function schema(properties){return {type:'object',properties,required:Object.keys(properties)}}
@@ -58,7 +58,7 @@ export async function run(body,auth,key,uid,gemini){
 
 async function execute({text,previous,load,uid,gemini,deadline}){
   const model=approvedModel(process.env);
-  let evidence=[],calls=0,extra=false,firstFailure=null,step='HASH04';
+  let evidence=[],calls=0,extra=false,firstFailure=null,step='HASH04',reserved=false,useful=false;
   const trace=[];
   function report(result,label){
     return {...result,calls,diagnostic:[...trace,label].join(' → ')};
@@ -81,8 +81,10 @@ async function execute({text,previous,load,uid,gemini,deadline}){
       step=stage==='ROUTE'?'INT02':'SKILL04';
       calls++;
       try{
-        return await generate({model,gemini,text:{previous,current:text,evidence},stage,instruction,format,max,
+        const out=await generate({model,gemini,text:{previous,current:text,evidence},stage,instruction,format,max,
           timeout:Math.min(10000,remaining)});
+        useful=true;
+        return out;
       }catch(e){
         const busy=e.codeName===stage+'_503';
         if(!busy&&!['TimeoutError','AbortError'].includes(e.name)&&e.codeName!==stage+'_FORMAT')throw e;
@@ -107,6 +109,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
     const [dispatcher]=await load([0]);
     step='SYS06';
     if(!await reserve(uid,deadline))return blocked('SYS06');
+    reserved=true;
     let plan,route,repair='';
     const routing=dispatcher.split('## 4 ')[0]+
       '\n逐章語意判斷，不靠字詞排序。select 必須恰一 main，aux 需獨立新增作用，exclude 列排除原因。逐項 chapter、role、quote、second（兩段互不重疊的本輪原話）、limit 限制、effect 作用或排除理由。'+
@@ -139,7 +142,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
       +'。不要用待回報等標籤。不臆測其他事實或成功經驗。不要把明天的事當成今天，跟進問題只問這個動作是否完成或觀察到什麼，沿用相同動詞，不問情緒是否消失。'
       +(duration?'行動逐字保留可用時間「'+duration+'」。':'')
       +(ids.includes(9)&&ids.includes(10)?'行動用第一人稱，運用已知能力實際演練一次起始動作，不能僅自我安慰。':'');
-    const rewriteOnly=ids.length===1&&ids[0]===3;
+    const rewriteOnly=false; // G4: chapter 3 uses the common path.
     // Resolve the verified route excerpt to a unique source clause. Do not
     // reconstruct missing words or use a generated paraphrase as evidence.
     function sourceEvent(excerpt){
@@ -206,6 +209,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
       correction=hint+'\n前一版未通過 '+reason+'。僅重寫一次。anchor 摘原文，行動中保留具體原詞，寫出一句可直接照念或演練的話，不增添道具、時間或其他任務。事實不足只問具體缺哪一項。';
     }
   }catch(e){
+    if(reserved&&!useful)await release(uid);
     if(e.codeName||e.name==='TimeoutError'){
       throw Object.assign(new Error('request failed'),{stepCode:firstFailure||step,calls,
         codeName:e.codeName||'TIMEOUT',status:e.status||502});

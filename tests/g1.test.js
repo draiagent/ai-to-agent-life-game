@@ -214,7 +214,7 @@ for(const mode of ['503 then invalid','invalid then 503','invalid twice']){
         return new Response('',{status:503,headers:{'retry-after':'0'}});
       }
       const x=limits.length===1?{kind:'select',skills:[{chapter:4,quote:'等來電',second:'文件沒看'}]}:
-        {kind:'ask',question:'最想先解決哪一件事？'};
+        {kind:'ask',question:'何時以及跟誰聯絡？'} // G4: structurally invalid;
       return Response.json({steps:[{content:[{type:'text',text:JSON.stringify(x)}]}]});
     });
     const r=await run(agent,post('我等來電，文件沒看'));

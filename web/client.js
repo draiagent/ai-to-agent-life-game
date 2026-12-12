@@ -75,8 +75,9 @@ export function start(root,apikey){
       await store.update(row,text);
       display(await store.load(owner));
     }
-    return [...(x.skills||[]).map(s=>s.title+'「'+s.quote+'」'),x.insight,x.action,x.observation,
-      x.question,x.message,x.diagnostic,'本輪模型呼叫 '+x.calls+' 次'].filter(Boolean).join('\n');
+    if(x.kind==='blocked')return '這次沒有順利完成，請換個說法或稍後再試。';
+    return [(x.skills||[]).map(s=>'【'+s.title+'】').join(''),x.insight,x.action&&'今天的小行動：'+x.action,x.observation,
+      x.question,x.kind!=='answer'&&x.message,x.diagnostic==='裝置快取'&&'（沿用一小時內的相同回答，未再呼叫 AI）'].filter(Boolean).join('\n');
   }
   async function act(fn){
     if(busy)return;
@@ -87,7 +88,7 @@ export function start(root,apikey){
     try{el('out').textContent=await fn()}
     catch(e){
       cache.clear();
-      el('out').textContent=/^[A-Z0-9_]+$/.test(e.message)?e.message:'操作未完成，請核對登入狀態與裝置儲存權限。';
+      el('out').textContent=/^(?:LOGIN|AUTH|UID)/.test(e.message)?'請重新登入測試帳號。':'這次沒有順利完成，請換個說法或稍後再試。';
     }finally{busy=false;controls.forEach(c=>c.disabled=false)}
   }
   el('login').onsubmit=e=>{e.preventDefault();act(login)};

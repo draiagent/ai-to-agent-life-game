@@ -7,7 +7,7 @@ export const limits=Object.freeze({
 export const hold=8000;
 export function localLedger(){
   let month,day,m=0,d=0,accounts=new Map();
-  return (plan,uid,now=new Date())=>{
+  const fn=(plan,uid,now=new Date())=>{
     const stamp=now.toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
     if(month!==stamp.slice(0,7)){month=stamp.slice(0,7);m=0}
     if(day!==stamp){day=stamp;d=0;accounts.clear()}
@@ -17,6 +17,8 @@ export function localLedger(){
     d++;m++;accounts.set(uid,count+1);
     return true;
   };
+  fn.undo=(plan,uid)=>{const c=accounts.get(uid)||0;if(c>0){accounts.set(uid,c-1);d--;m--}};
+  return fn;
 }
 const local=localLedger();
 export async function reserve(uid,deadline){
@@ -30,4 +32,23 @@ export async function reserve(uid,deadline){
     signal:AbortSignal.timeout(Math.max(1,Math.min(3000,deadline-Date.now())))
   });
   return res.ok&&(await res.json())===true;
+}
+
+// G4: return a reserved round when the model produced nothing usable (busy or timeout).
+export async function release(uid){
+  const {VERCEL,NODE_ENV,G2_PLAN,G2_LEDGER_KEY:key}=process.env;
+  if(!VERCEL&&NODE_ENV!=='production'&&!key&&!G2_PLAN){local.undo?.('test',uid);return true}
+  if(!key||!Object.hasOwn(limits,G2_PLAN))return false;
+  const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+  const url=origin+'/rest/v1/g2_holds?plan=eq.'+G2_PLAN+'&day_key=eq.'+day+'&account=eq.'+encodeURIComponent(uid);
+  const headers={apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'};
+  const opt=x=>({redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2000),headers,...x});
+  try{
+    const rows=await (await fetch(url+'&select=rounds',opt({method:'GET'}))).json();
+    const n=rows?.[0]?.rounds;
+    if(!Number.isInteger(n)||n<1)return false;
+    const r=n>1?await fetch(url+'&rounds=eq.'+n,opt({method:'PATCH',body:JSON.stringify({rounds:n-1})}))
+               :await fetch(url+'&rounds=eq.1',opt({method:'DELETE'}));
+    return r.ok;
+  }catch{return false}
 }
