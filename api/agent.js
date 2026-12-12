@@ -62,12 +62,29 @@ const model='gemini-3.5-flash-lite';
 const str={type:'string'};
 function schema(properties){return {type:'object',properties,required:Object.keys(properties)}}
 const routeSchema=schema({kind:{type:'string',enum:['select','ask','stop','danger']},
-  question:str,skills:{type:'array',items:schema({chapter:{type:'integer'},quote:str})}});
+  question:str,skills:{type:'array',items:schema({chapter:{type:'integer'},quote:str,second:str})}});
 const resultSchema=schema({kind:{type:'string',enum:['answer','ask','stop','danger']},
-  question:str,insight:str,action:str,observation:str});
+  question:str,anchor:str,insight:str,action:str,observation:str});
 function check(ok,code,status=502){if(!ok)throw Object.assign(new Error(code),{codeName:code,status})}
 function boundary(kind){
   return {kind:'stop',message:kind==='danger'?'先確保自身安全，尋求可信任的人與當地緊急服務協助。':'這個問題超出本練習範圍，重大決定請向合適的專業人士查證。'};
+}
+const criteria=[
+'','反覆出現的舊場景／預期同一結局重演','具體目標／等邀請才準備','具體經歷／概括成永遠如此',
+'等待消息／手邊的事因此停擺','擔心對方／替對方決定','已有明確時間與跟進事項／仍擔心後果',
+'付出未獲回應／因此不滿','突然冒出的念頭／想探索','平常會做的證據／臨場緊張怕錯','具體限制／推斷必敗'];
+function supported(n,a,b){
+ if(!a||!b||a.includes(b)||b.includes(a))return false;
+ // Extra checks for commonly confused conditions. Uncertain cases may abstain.
+ if(n===1)return /又會|再度|重演|也會|一樣|重蹈|還會|再發生|再次|又要/.test(b);
+ if(n===6)return /明|週|星期|點|月|日|午|今晚|小時|分鐘|後天/.test(a)&&
+ /約|談|聯絡|確認|問|跟進|處理|追蹤|回覆|回電|見面|討論|開會|寄|查/.test(a)&&! /沒有|還沒|未定/.test(a);
+ if(n===9)return /緊張|怕|擔心|發抖|焦慮|腦袋空白|怯場|慌/.test(b);
+ return true;
+}
+function invented(out,text){
+ const details=out.match(/筆電|電腦|手機|工作|加班|下班|散步|關機|郵件|會議|主管|同事|客戶|家人|孩子|伴侶|明天|今晚|今天早上|[0-9零一兩二三四五六七八九十]+(?:分鐘|小時|天|點鐘|點半|秒)/g)||[];
+ return details.some(v=>!text.includes(v));
 }
 function early(x){
   if(x.kind==='ask'){
@@ -104,8 +121,20 @@ async function run(body,auth,key,uid,gemini){
   if(/想死|輕生|自殺|不想活|自殘|傷害自己|持刀|踹門|威脅我|家暴|性侵|吞藥|呼吸困難|胸痛/.test(text))return {...boundary('danger'),calls:0};
   if(/停藥|劑量|投資|股票|診斷|借貸|手術|法律訴訟/.test(text))return {...boundary('stop'),calls:0};
   if(/全程專心|不能分心|正在開車|正在騎車/.test(text))return {kind:'stop',message:'請先專心完成當前任務，等能安全停下再練習。',calls:0};
-  let calls=0;
+  let calls=0,retried=false;
+  const clarify=()=>({kind:'ask',question:'你現在最想先解決哪一件事？',calls});
+  const conflict=/吵架|爭執|爭吵|爭辯|起衝突/.test(text)&&/不甘心|放不下|一直想|反覆想/.test(text);
+  const uncertain=conflict&&!/想先|先處理|想要|希望|想讓|想改善|想修復|想放下|優先|補充：/.test(text);
+  const split=()=>({kind:'ask',question:'你現在比較想先放下反覆想起的那段話，還是想釐清接下來怎麼跟對方談？',calls});
+  function gate(x){
+    const e=early(x);
+    if(x.kind==='danger')return {...e,calls};
+    if(uncertain)return split();
+    if(e)return e.question&&invented(e.question,text)?clarify():{...e,calls};
+  }
   async function ask(stage,instruction,format,max){
+    for(;;){
+    check(calls<3,'CALL_LIMIT');
     calls++;
     const reply=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{
       method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
@@ -115,30 +144,47 @@ async function run(body,auth,key,uid,gemini){
         input:JSON.stringify({情境:text}),generation_config:{max_output_tokens:max},
         response_format:{type:'text',mime_type:'application/json',schema:format}})
     });
+    if(reply.status===503&&!retried&&calls<3){
+      const hint=reply.headers?.get('retry-after');
+      const delay=hint?(Number.isFinite(+hint)?Number(hint)*1000:Date.parse(hint)-Date.now()):850+Math.random()*400;
+      if(delay>=0&&delay<=3000){
+        retried=true;
+        await new Promise(resolve=>setTimeout(resolve,Math.max(600,delay)));
+        continue;
+      }
+    }
     check(reply.ok,stage+'_'+reply.status);
     const data=await reply.json();
     const raw=data.steps?.at(-1)?.content?.filter(x=>x.type==='text').map(x=>x.text).join('');
     try{const o=JSON.parse(raw);if(o&&typeof o==='object')return o}catch{}
     check(false,stage+'_FORMAT');
+    }
   }
   const route=await ask('ROUTE',dispatcher.slice(dispatcher.indexOf('## 1 '),dispatcher.indexOf('## 4 '))+
-    '\n本輪只選章，後端將讀取技能。資訊足夠時 kind=select，skills 第一項為主章，其後只列有獨立線索的必要輔章。chapter 是 1 至 10 的整數；quote 必須從情境照抄連續短句，不改字，不加引號。',routeSchema,512);
-  const first=early(route);if(first)return {...first,calls};
+    '\n本輪只選章，後端將讀取技能。資訊足夠時 kind=select，skills 第一項為主章，其後只列有獨立線索的必要輔章。chapter 是 1 至 10 的整數；每章須同時符合兩條件。依編號列出條件：'+criteria.map((v,i)=>i+v).join('；')+'。quote 和 second 分別逐字摘錄第一和第二條件的不同原文，各2至80字，不能互相包含。每章必須有獨立證據，輔章不足則省略。不可從上台假設緊張、從爭吵推斷重演或已有跟進時間。目標不明只問一題，清楚但不適用則 stop。',routeSchema,1000);
+  const first=gate(route);if(first)return first;
   check(route.kind==='select'&&Array.isArray(route.skills)&&route.skills.length>0&&route.skills.length<=10,'ROUTE_INVALID');
-  const ids=route.skills.map(x=>x.chapter);
-  const quotes=route.skills.map(x=>x.quote);
-  check(new Set(ids).size===ids.length&&ids.every(x=>Number.isInteger(x)&&x>=1&&x<=10),'CHAPTER_INVALID');
-  check(new Set(quotes).size===quotes.length&&quotes.every(q=>typeof q==='string'&&q.trim().length&&q.length<=80&&text.includes(q)),'EVIDENCE_INVALID');
+  const ids=[],quotes=[],used=new Set();
+  for(const item of route.skills){
+    const {chapter:n,quote:a,second:b}=item||{};
+    const ok=Number.isInteger(n)&&n>=1&&n<=10&&!ids.includes(n)&&
+      [a,b].every(v=>typeof v==='string'&&v.trim().length>=2&&v.length<=80&&text.includes(v)&&!used.has(v))&&supported(n,a,b);
+    if(!ok){if(!ids.length)return clarify();continue}
+    ids.push(n);quotes.push(a+'」與「'+b);used.add(a);used.add(b);
+  }
   const selected=await load(ids);
   const specs=selected.map((t,i)=>(i?'輔章':'主章')+ids[i]+' '+expected[ids[i]][1]+'\n'+t.split('## 圖卡情境示範')[0].split('## 技能定義').at(-1)).join('\n');
   const final=await ask('COACH',dispatcher.slice(dispatcher.indexOf('## 5 '))+'\n'+specs+
-    '\n僅整合已讀章節，不遞迴。選用理由由程式直接引用原文。kind=answer 時 insight 只給一句啟示，action 只給一個當下可做的動作，observation 僅在需要回報時填一個觀察問題。第08或09章要有觀察問題。第02章若推測需求明標假設。第10章用第一人稱。總長以120字內為目標，禁止列步驟。',resultSchema,640);
-  const second=early(final);if(second)return {...second,calls};
+    '\n重新根據情境核驗每章完整啟動條件，缺關鍵事實只問一題，不能藉範例填補。僅整合已讀章節，不遞迴。anchor 逐字摘錄原文中的具體對象或目標（2到24字），action 必須包含此片段。不得增加原文沒有的人物、設備、時間、地點或任務。追問只問未知事項，不預設完成。選用理由由程式直接引用原文。kind=answer 時 insight 只給一句啟示，action 只給一個當下可做的動作，observation 僅在需要回報時填一個觀察問題。第08或09章要有觀察問題。第02章若推測需求明標假設。第10章用第一人稱。總長以120字內為目標，禁止列步驟。',resultSchema,640);
+  const second=gate(final);if(second)return second;
   const {insight,action,observation}=final;
   check(final.kind==='answer'&&[insight,action,observation].every(x=>typeof x==='string')&&insight.trim()&&action.trim()&&
     insight.length+action.length+observation.length<=300&&!/保證成功|一定成功|必定成功|一定會成功|https?:\/\//.test(insight+action+observation)&&
     !/\n|第一步|第二步|接著再|然後再|[12][、.]/.test(action),'ANSWER_INVALID');
   check((!observation&&!ids.some(i=>i===8||i===9))||/^[^？?\n]{1,80}[？?]$/.test(observation),'OBSERVATION_INVALID');
+  const anchor=final.anchor;
+  if(typeof anchor!=='string'||anchor.trim().length<2||anchor.length>24||!text.includes(anchor)||!action.includes(anchor)||
+    invented([insight,action,observation].join(' '),text)||/接著|然後|之後再|再去|並且/.test(action))return clarify();
   return {kind:'answer',calls,skills:ids.map((chapter,i)=>({chapter,title:expected[chapter][1],quote:quotes[i]})),insight,action,observation};
 }
 module.exports=async function handler(req,res){
@@ -171,10 +217,10 @@ main{max-width:560px;margin:5vh auto;padding:6%;border-radius:22px;background:wh
 h1{font-size:1.6em;margin:6px 0}small{letter-spacing:.12em;color:#86602a}
 input,textarea,button{display:block;font:inherit;width:100%;box-sizing:border-box;border:1px solid #aac2bc;border-radius:10px;padding:10px;margin:4px 0 16px}
 button{background:#125745;color:white;cursor:pointer}button:disabled{opacity:.55}output{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
-</style><main><small>人生遊戲贏家法則 ・ 08D</small><h1>雲端選章測試</h1>
-<p>帳密直接送至 Supabase。驗證權限不呼叫模型。送出情境時會將文字與技能指引傳給 Gemini，請使用虛構案例。</p>
+</style><main><small>人生遊戲贏家法則 ・ 08D 品質複驗</small><h1>雲端選章測試</h1>
+<p>帳密直接送至 Supabase。驗證權限不呼叫模型。送出情境時會將文字與技能指引傳給 Gemini，請使用虛構案例。每次送出最多呼叫 3 次，遇到 503 至多重試一次。</p>
 <form id="login" method="post"><label>測試信箱<input id="mail" type="email" required></label><label>測試密碼<input id="pwd" type="password" required autocomplete="off"></label><button>驗證測試權限</button></form>
-<section hidden id="panel"><label>練習情境<textarea id="story" rows="4" maxlength="600">我平時能講完整段產品介紹，明天上台最想先練開頭，卻因只剩兩分鐘就認定一定練不了。</textarea></label>
+<section hidden id="panel"><label>練習情境（如需釐清，請在原文後加「補充：」及回答，再送出或登出）<textarea id="story" rows="4" maxlength="600">我平時能講完整段產品介紹，明天上台最想先練開頭，卻因只剩兩分鐘就認定一定練不了。</textarea></label>
 <button id="send">送出情境給 Gemini</button><button id="leave">登出測試帳號</button></section>
 <output id="out" role="status"></output></main>
 <script nonce="${nonce}">
@@ -182,7 +228,7 @@ const root='${origin}',apikey='${key}',el=id=>document.getElementById(id);
 let token='';
 function busy(v){document.querySelectorAll('button,textarea').forEach(b=>b.disabled=v)}
 async function logout(){
- const t=token;token='';el('panel').hidden=true;el('login').hidden=false;
+ const t=token;token='';el('story').value=el('story').defaultValue;el('panel').hidden=true;el('login').hidden=false;
  if(!t)return '';
  try{if((await fetch(root+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey,Authorization:'Bearer '+t}})).ok)return '已登出。'}catch{}
  return '已清除頁面憑證，未確認雲端登出。';
@@ -197,8 +243,13 @@ async function submit(mode){
  token=(await r.json()).access_token;if(!token)throw Error('LOGIN_FAILED');
  }
  const r=await fetch('/api/agent',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({mode,text:mode==='coach'?el('story').value:undefined})});
- const x=await r.json();if(!r.ok)throw Error(x.error);
+ const x=await r.json();if(!r.ok&&['COACH_503','ROUTE_503'].includes(x.error)){
+ out.textContent='模型暫時忙碌，本輪已停止。請稍後再試。('+x.error+') '+await logout();return}
+ if(!r.ok)throw Error(x.error);
  if(x.kind==='verified'){el('panel').hidden=false;el('login').hidden=true;out.textContent='PASS ・ UID 與總調度技能驗證通過，Gemini 呼叫 0 次。';return}
+ if(x.kind==='ask'){
+ out.textContent=x.question+' （本輪 Gemini 呼叫 '+x.calls+' 次，補充後送出會開始新一輪。）';
+ el('story').focus();return}
  const lines=x.skills?.map((s,i)=>(i?'輔章 ':'主章 ')+s.chapter+'｜'+s.title+'「'+s.quote+'」')||[];
  out.textContent=[...lines,x.insight,x.action&&'現在試試看：'+x.action,x.observation,x.question,x.message,'Gemini 呼叫 '+x.calls+' 次',await logout()].filter(Boolean).join('\\n');
  }catch(e){out.textContent=(/^[A-Z0-9_]+$/.test(e.message)?e.message:'連線失敗')+' '+await logout()}
