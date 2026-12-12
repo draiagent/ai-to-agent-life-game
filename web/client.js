@@ -25,10 +25,11 @@ export function start(root,apikey){
     const r=await fetch('/api/agent',{method:'POST',headers:{Authorization:'Bearer '+token,
       'Content-Type':'application/json'},body:JSON.stringify(body)});
     const x=await r.json();
-    if(!r.ok||x.code==='AUTH01'){
+    if([401,403].includes(r.status)||x.code==='AUTH01'){
       await logout();
-      throw Error(x.error||'AUTH01');
+      throw Error('AUTH01');
     }
+    if(!r.ok)throw Error([x.code,x.error].filter(Boolean).join(' / ')||'HTTP_'+r.status);
     return x;
   }
   async function login(){
@@ -75,7 +76,7 @@ export function start(root,apikey){
       await store.update(row,text);
       display(await store.load(owner));
     }
-    if(x.kind==='blocked')return '這次沒有順利完成，請換個說法或稍後再試。';
+    if(x.kind==='blocked')return '這次沒有順利完成，請換個說法或稍後再試。\n（代碼：'+[x.code,x.diagnostic,x.error].filter(Boolean).join(' / ')+'）';
     return [(x.skills||[]).map(s=>'【'+s.title+'】').join(''),x.insight,x.action&&'今天的小行動：'+x.action,x.observation,
       x.question,x.kind!=='answer'&&x.message,x.diagnostic==='裝置快取'&&'（沿用一小時內的相同回答，未再呼叫 AI）'].filter(Boolean).join('\n');
   }
@@ -88,7 +89,7 @@ export function start(root,apikey){
     try{el('out').textContent=await fn()}
     catch(e){
       cache.clear();
-      el('out').textContent=/^(?:LOGIN|AUTH|UID)/.test(e.message)?'請重新登入測試帳號。':'這次沒有順利完成，請換個說法或稍後再試。';
+      el('out').textContent=/^(?:LOGIN|AUTH01$|UID)/.test(e.message)?'請重新登入測試帳號。':'這次沒有順利完成，請換個說法或稍後再試。\n（代碼：'+e.message+'）';
     }finally{busy=false;controls.forEach(c=>c.disabled=false)}
   }
   el('login').onsubmit=e=>{e.preventDefault();act(login)};
