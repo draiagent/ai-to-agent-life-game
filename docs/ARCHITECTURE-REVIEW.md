@@ -16,7 +16,7 @@
 | 03 | VAC 任務執行與例外處理 | 🟡 | 呼叫預算、逾時、503 重試都設計得不錯，但程式邏輯全寫死在一個 424 行的檔案裡 |
 | 04 | VSC 十章技能規格與交互關係 | 🔴 | 技能本文只存在 Supabase，倉庫裡沒有原文；主章與輔章的搭配規則兩邊不同 |
 | 05 | 獨立驗收 Agent 與品質修正 | 🔴 | 驗收寫在同一支程式裡、靠正則比對，不夠獨立；版本 08D-01→16 一路都在補漏洞 |
-| 06 | 五星級部署與程式責任分工 | 🟡 | 安全標頭和金鑰處理做得紮實，但沒有 `package.json`、沒有測試、沒有 CI，模組格式也混用 |
+| 06 | 五星級（省額度）部署 | 🔴 | 對照藍圖只拿到 1.5／5 星：本機引擎沒接上、沒設 temperature、沒有快取、資料庫沒有保活 |
 
 **最關鍵的一個發現：** 前台 `index.html` → `ui.js` → `engine.js` **完全沒有呼叫 Gemini**（`ui.js` 裡沒有任何 `fetch`）。Gemini 推理只出現在 `/api/agent` 那個單一 UID 的測試頁。README 說「整合 Gemini 智能推理」，但這和使用者實際拿到的產品不一致。
 
@@ -105,7 +105,7 @@ VAD 實際上分散在四個地方：
 
 ---
 
-## 04 VSC 十章技能規格與交互關係 🔴
+## 04 VSC（Visual Skill Cards）十章視覺技能卡與交互關係 🔴
 
 ### 現況
 
@@ -125,7 +125,7 @@ VAD 實際上分散在四個地方：
 
 ### 問題
 
-1. **原文不在倉庫。** 技能本文只存在 Supabase，倉庫只有 SHA-256 雜湊。好處是內容被鎖住、改了就會被發現；壞處是 code review 看不到內容，也無法比對差異。
+1. **VSC 和本倉庫之間的同步沒有文件。** VSC（Visual Skill Cards）的原文放在另一個倉庫，再同步到 Supabase 的 `life_skills` 表；本倉庫只存 SHA-256 雜湊。卡片改版後雜湊值怎麼更新、由誰更新，都沒有寫下來。
 2. **章節定義同時存在四份副本：** `engine.js`（titles、cues、ideas、samples）、`agent.js`（expected、criteria、requirements）、`skills-check.js`（expected），再加上 Supabase。`expected` 陣列在兩支檔案裡逐字重複。
 3. **主輔章搭配規則不一致：**
    - engine.js 寫死輔章表：`{1:[10], 2:[10], 3:[9], 4:[2], 5:[3], 6:[3], 7:[3], 8:[10], 9:[3,10]}`
@@ -134,7 +134,7 @@ VAD 實際上分散在四個地方：
 
 ### 驗收前必須補齊
 
-- [ ] `skills/00…10.md` 把技能原文放進倉庫，Supabase 改成部署目標，倉庫才是唯一事實來源
+- [ ] 寫下 VSC 倉庫 → Supabase → 本倉庫雜湊的同步流程，最好讓雜湊自動產生
 - [ ] `docs/VSC.md`：每章的「啟動雙條件、驗收條件、可搭配輔章、互斥章」，合併成一張 10×10 交互矩陣
 - [ ] 所有章節中繼資料只從一份 `skills/manifest.json` 產生，包含雜湊值
 - [ ] 用 `textbook-chapter-check` 跑十章一致性檢查
@@ -176,54 +176,84 @@ VAD 實際上分散在四個地方：
 
 ---
 
-## 06 五星級部署架構與程式責任分工 🟡
+## 06 五星級（省額度）部署架構與程式責任分工 🔴
 
-### 做得好的地方 ✅
+> 驗收基準：《企業級五星級 LINE AI 代理客服標準複製藍圖（SOP）》第二章第 3 節。
+> 技術棧相同：Vercel Serverless + Supabase + Gemini Flash-lite。
 
-- 瀏覽器只會拿到 `sb_publishable_` 金鑰；Gemini 金鑰只放在伺服器端
-- 有 CSP nonce、`frame-ancestors 'none'`、`no-store`、`nosniff`
-- 會檢查 UID 白名單，並拒絕匿名使用者
-- 技能內容用 SHA-256 鎖定，被竄改就會擋下
-- 送給 Gemini 時設 `store:false`
+### 五顆星逐項核對
 
-### 問題
+| 星 | 藍圖要求 | 本專案現況 | 判定 |
+|---|---|---|---|
+| ★1 FAQ 先答 | 先用資料庫規則攔截，不花 AI 額度 | 雲端只有安全與範圍規則先攔截；`engine.js` 明明是現成的零成本第一層，卻**沒有接上** `/api/agent`，所以每則正常情境都會呼叫 Gemini | 🔴 |
+| ★2 提示詞精簡 | 只傳企業簡介、FAQ 摘要和單句問題 | 沒有夾帶歷史對話 ✅；但系統指令包含總調度第 1–3 節（選章）或第 5 節以後（教練），再加上整份章節規格、十條條件和驗收契約，長度遠超「摘要」 | 🟡 |
+| ★3 限長、低溫 | `maxOutputTokens: 200`、120 字內、`temperature: 0.2` | 選章 1000、教練 800 tokens；**完全沒有設定 temperature**；輸出上限 302 字 | 🔴 |
+| ★4 雙重去重 | replyToken 去重，加上 1 小時內同問題快取 | **沒有任何快取**，同一句話送兩次就呼叫兩輪 Gemini | 🔴 |
+| ★5 輕量模型 | Flash-lite | `gemini-3.5-flash-lite` | ✅ |
+
+**得分：1.5 / 5 星。** 目前不符合「五星級省額度」。
+
+### 硬性防呆（Guardrails）核對
+
+| 藍圖要求 | 本專案 | 判定 |
+|---|---|---|
+| API 超過 15 秒就攔截 | Gemini 15 秒、Supabase 6 秒逾時 | ✅ |
+| 字數超過上限就攔截 | 超過 302 字回 `CONTENT` | ✅ |
+| 敏感議題直接轉真人，不經 AI | danger／stop 先用規則攔截，但雲端版缺 14 個危險詞（見 02） | 🟡 |
+| 每輪呼叫次數上限 | 藍圖每則訊息呼叫 1 次；本專案**最多 3 次**（選章、教練、修正） | 🟡 |
+
+### 維運項目核對
+
+| 藍圖要求 | 本專案 | 判定 |
+|---|---|---|
+| 五句話標準驗收測試 | 沒有固定驗收語句（見 05 黃金測試集） | 🔴 |
+| 資料庫保活（免費方案 7 天沒讀寫就休眠） | `health.js` 只檢查環境變數有沒有設，**不碰資料庫**，也沒有排程 | 🔴 |
+| 模型生命週期巡檢 | 模型名稱寫死在 `agent.js` 和 `test-gemini.mjs` 兩處，沒有用環境變數 | 🟡 |
+| 資料表 RLS | 匿名讀取 `life_skills` 會被擋下（`skills-check` 會驗證這點）✅ | ✅ |
+| 對話紀錄入庫，形成提煉飛輪 | 雲端完全不存紀錄（隱私優先），因此沒有藍圖「越用越省」的閉環 | 待決策 |
+
+### 程式層問題（沿用第一輪）
 
 | 問題 | 位置 |
 |---|---|
-| 模組格式混用：`health.js` 用 ESM 的 `export default`，其他檔案用 CommonJS，而且沒有 `package.json` 宣告 | `api/health.js` |
+| 模組格式混用：`health.js` 用 ESM，其他用 CommonJS，而且沒有 `package.json` | `api/health.js` |
 | `health` 沒有檢查 `AGENT_ALLOWED_USER_ID` | `api/health.js` |
 | Supabase origin 寫死在兩支檔案 | `agent.js`、`skills-check.js` |
-| `agent.js` 一個檔案包了路由、驗證、prompt、驗收和 HTML 頁面五種職責 | `api/agent.js` |
-| `skills-check.js` 的 CSP 用 `script-src 'unsafe-inline'`，比 agent.js 的 nonce 寬鬆 | `api/skills-check.js` |
-| 沒有 `package.json`、測試、CI、`vercel.json` | 根目錄 |
-| 程式是壓縮過的長行寫法，不利 review | 全部 |
+| `agent.js` 一個檔案扛了路由、驗證、prompt、驗收和 HTML 五種職責 | `api/agent.js` |
+| `skills-check.js` 用 `script-src 'unsafe-inline'` | `api/skills-check.js` |
+| 沒有測試、沒有 CI | 根目錄 |
 
-### 建議的程式責任分工（重構目標，現在不實作）
+### 省額度目標漏斗（重構目標，現在不實作）
 
 ```
-skills/            00–10.md + manifest.json        ← VSC：唯一事實來源
-core/
-  boundary.js      danger / stop 規則               ← VAD 安全層（本機與雲端共用）
-  router.js        選章與證據檢查                    ← VAD 決策層
-  executor.js      狀態機、呼叫預算、重試            ← VAC
-  acceptance/      L1 / L2 / L3 驗收                 ← 獨立驗收
-  errors.js        錯誤代碼目錄
-adapters/
-  gemini.js  supabase.js
-api/
-  agent.js         只做 HTTP 入口與驗證（目標 < 60 行）
-  health.js        檢查全部環境變數
-web/
-  index.html  ui.js  engine.js（改為 import core/）
-pages/             測試頁 HTML 從 API 中拆出
-tests/golden/      黃金測試集
-.github/workflows/ lint + test + 技能雜湊檢查
+使用者情境
+  ├─ L0 安全與範圍硬規則（共用 boundary.js）→ danger／stop　　　　　　　 0 次呼叫
+  ├─ L1 engine.js 本機規則能明確選章並生成 → 直接回答　　　　　　　　　 0 次呼叫
+  ├─ L2 快取命中（同一句情境＋技能版本雜湊，1 小時）→ 回傳上次結果　　　0 次呼叫
+  └─ L3 Gemini：選章與教練合併成 1 次呼叫，驗收不過才修正 1 次　　　　 1–2 次呼叫
+       設定：temperature 0.2、maxOutputTokens 約 300、只帶已選章節的摘要
+```
+
+### 建議的程式責任分工
+
+```
+core/boundary.js   danger／stop（本機與雲端共用）     ← VAD 安全層
+core/router.js     選章與證據檢查                     ← VAD 決策層
+core/engine.js     本機規則引擎（L1）                 ← ★1
+core/cache.js      情境雜湊快取（L2）                 ← ★4
+core/executor.js   呼叫預算、重試、狀態機              ← VAC
+core/acceptance/   L1／L2／L3 驗收                    ← 獨立驗收
+adapters/gemini.js temperature、token 上限、模型名稱改由環境變數 ← ★3 ★5
+api/agent.js       只做 HTTP 入口（目標 < 60 行）
+api/health.js      檢查全部環境變數，並實際讀一次資料庫（保活）
+.github/workflows/ 測試 + 每 5 天呼叫 health 保活
 ```
 
 ### 驗收前必須補齊
 
-- [ ] `docs/DEPLOY.md`：環境變數清單、Vercel 設定、Supabase RLS 政策、成本上限
-- [ ] 定義「五星級」的具體指標，例如安全 100%、黃金集 ≥ 95%、p95 延遲、每次對話成本上限
+- [ ] `docs/DEPLOY.md`：環境變數清單、Vercel Deployment Protection 設定、Supabase RLS 政策
+- [ ] 五星級對照表納入驗收：每顆星都要有可測的證據（例如快取命中時呼叫次數為 0）
+- [ ] 本專案版的「五句話驗收」：本機直答、Gemini 選章、danger、stop、重複送出（第二次應為 0 次呼叫）
 
 ---
 
@@ -240,6 +270,6 @@ tests/golden/      黃金測試集
 
 ## 需要陳董拍板的三個決策
 
-1. **產品主體**：engine.js（本機、免額度）和 Gemini 雲端，哪一個是正式產品？
-2. **技能原文**：可不可以把 11 份技能本文放進這個私人倉庫？
+1. **產品主體**：建議 engine.js 當 ★1 零成本第一層，Gemini 只當補答層。同意嗎？
+2. **VSC 倉庫名稱**：請告知 Visual Skill Cards 的 GitHub 倉庫，以便核對雲端雜湊值和原文是否一致。
 3. **安全規則**：雲端缺漏的危險字詞，要不要在重構前先補上作為緊急修補？這是唯一建議**不用等**的項目。
