@@ -120,6 +120,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
       const early=gate(route,'ROUTE');
       if(early)return early;
       if(route.kind==='select')plan=candidates(route.skills,text);
+      if(plan?.ask)return report({kind:'ask',question:plan.ask},'COND_ASK');
       if(plan)break;
       const code=route.kind==='select'?'SEL03':['ask','choice'].includes(route.kind)?
         questionIssue(route,text,previous):'INT02';
