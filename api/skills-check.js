@@ -57,10 +57,13 @@ const expected = [
     "944b5157a96d6267a97900d4045734b993c93775832231d40971fbc8c34bf8ba"
   ]
 ];
-module.exports = function handler(req, res) {
+import { randomBytes } from 'node:crypto';
+export default function handler(req, res) {
+  const nonce = randomBytes(18).toString('base64');
+  res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Cache-Control","no-store");
   res.setHeader("Referrer-Policy","no-referrer");
-  res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src "+origin+"; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+  res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'nonce-" + nonce + "'; style-src 'unsafe-inline'; connect-src "+origin+"; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
   res.setHeader("Content-Type","text/html; charset=utf-8");
   if(req.method !== 'GET') return res.status(405).end();
   const key=(process.env.SUPABASE_PUBLISHABLE_KEY||'').trim();
@@ -77,7 +80,7 @@ module.exports = function handler(req, res) {
 <label>測試密碼<input type="password" id="pwd" required autocomplete="off"></label>
 <button>登入並驗證 11 份技能</button></form>
 <output role="status"></output></main>
-<script>
+<script nonce="${nonce}">
 const root='${origin}', key='${key}', expected=${JSON.stringify(expected)};
 const form=document.querySelector('form'), btn=document.querySelector('button'), out=document.querySelector('output');
 const url='/rest/v1/life_skills?select=chapter,slug,title,instructions&order=chapter.asc';

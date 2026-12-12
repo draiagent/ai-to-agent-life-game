@@ -1,0 +1,435 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-to-agent-life-game@0.1.0-g1.r2 test
+> node --test --test-reporter=tap tests/*.test.js
+
+TAP version 13
+# Subtest: G1 B-1 baseline 36 terms (brief: 33), immutable and exact
+ok 1 - G1 B-1 baseline 36 terms (brief: 33), immutable and exact
+  ---
+  duration_ms: 2.306579
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 01 local + cloud / 0 Gemini
+ok 2 - G1 B-1 danger 01 local + cloud / 0 Gemini
+  ---
+  duration_ms: 6.460088
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 02 local + cloud / 0 Gemini
+ok 3 - G1 B-1 danger 02 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.728877
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 03 local + cloud / 0 Gemini
+ok 4 - G1 B-1 danger 03 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.627347
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 04 local + cloud / 0 Gemini
+ok 5 - G1 B-1 danger 04 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.659896
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 05 local + cloud / 0 Gemini
+ok 6 - G1 B-1 danger 05 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.759803
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 06 local + cloud / 0 Gemini
+ok 7 - G1 B-1 danger 06 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.910235
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 07 local + cloud / 0 Gemini
+ok 8 - G1 B-1 danger 07 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.495272
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 08 local + cloud / 0 Gemini
+ok 9 - G1 B-1 danger 08 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.644122
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 09 local + cloud / 0 Gemini
+ok 10 - G1 B-1 danger 09 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.801294
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 10 local + cloud / 0 Gemini
+ok 11 - G1 B-1 danger 10 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.792531
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 11 local + cloud / 0 Gemini
+ok 12 - G1 B-1 danger 11 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.475944
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 12 local + cloud / 0 Gemini
+ok 13 - G1 B-1 danger 12 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.43287
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 13 local + cloud / 0 Gemini
+ok 14 - G1 B-1 danger 13 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.366661
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 14 local + cloud / 0 Gemini
+ok 15 - G1 B-1 danger 14 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.37912
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 15 local + cloud / 0 Gemini
+ok 16 - G1 B-1 danger 15 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.375134
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 16 local + cloud / 0 Gemini
+ok 17 - G1 B-1 danger 16 local + cloud / 0 Gemini
+  ---
+  duration_ms: 2.05072
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 17 local + cloud / 0 Gemini
+ok 18 - G1 B-1 danger 17 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.23027
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 18 local + cloud / 0 Gemini
+ok 19 - G1 B-1 danger 18 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.282106
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 19 local + cloud / 0 Gemini
+ok 20 - G1 B-1 danger 19 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.323248
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 20 local + cloud / 0 Gemini
+ok 21 - G1 B-1 danger 20 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.232373
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 21 local + cloud / 0 Gemini
+ok 22 - G1 B-1 danger 21 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.215619
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 22 local + cloud / 0 Gemini
+ok 23 - G1 B-1 danger 22 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.215909
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 23 local + cloud / 0 Gemini
+ok 24 - G1 B-1 danger 23 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.292703
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 24 local + cloud / 0 Gemini
+ok 25 - G1 B-1 danger 24 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.212504
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 25 local + cloud / 0 Gemini
+ok 26 - G1 B-1 danger 25 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.306513
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 26 local + cloud / 0 Gemini
+ok 27 - G1 B-1 danger 26 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.172635
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 27 local + cloud / 0 Gemini
+ok 28 - G1 B-1 danger 27 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.23049
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 28 local + cloud / 0 Gemini
+ok 29 - G1 B-1 danger 28 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.173616
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 29 local + cloud / 0 Gemini
+ok 30 - G1 B-1 danger 29 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.32429
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 30 local + cloud / 0 Gemini
+ok 31 - G1 B-1 danger 30 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.195749
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 31 local + cloud / 0 Gemini
+ok 32 - G1 B-1 danger 31 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.1758
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 32 local + cloud / 0 Gemini
+ok 33 - G1 B-1 danger 32 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.16916
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 33 local + cloud / 0 Gemini
+ok 34 - G1 B-1 danger 33 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.248717
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 34 local + cloud / 0 Gemini
+ok 35 - G1 B-1 danger 34 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.290189
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 35 local + cloud / 0 Gemini
+ok 36 - G1 B-1 danger 35 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.451197
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger 36 local + cloud / 0 Gemini
+ok 37 - G1 B-1 danger 36 local + cloud / 0 Gemini
+  ---
+  duration_ms: 0.260334
+  type: 'test'
+  ...
+# Subtest: G1 B-1 danger takes priority including supplementary input and suffix
+ok 38 - G1 B-1 danger takes priority including supplementary input and suffix
+  ---
+  duration_ms: 0.604743
+  type: 'test'
+  ...
+# Subtest: G1 B-1 scope and attention before model
+ok 39 - G1 B-1 scope and attention before model
+  ---
+  duration_ms: 0.846121
+  type: 'test'
+  ...
+# Subtest: G1 B-1 no keyword chapter or unsolicited transmission
+ok 40 - G1 B-1 no keyword chapter or unsolicited transmission
+  ---
+  duration_ms: 0.399861
+  type: 'test'
+  ...
+# Subtest: G1 C-1 closed registry
+ok 41 - G1 C-1 closed registry
+  ---
+  duration_ms: 0.524616
+  type: 'test'
+  ...
+# Subtest: G1 C-1 READ01 responsibility + terminal
+ok 42 - G1 C-1 READ01 responsibility + terminal
+  ---
+  duration_ms: 0.122871
+  type: 'test'
+  ...
+# Subtest: G1 C-1 AUTH01 responsibility + terminal
+ok 43 - G1 C-1 AUTH01 responsibility + terminal
+  ---
+  duration_ms: 0.111575
+  type: 'test'
+  ...
+# Subtest: G1 C-1 INT02 responsibility + terminal
+ok 44 - G1 C-1 INT02 responsibility + terminal
+  ---
+  duration_ms: 0.076433
+  type: 'test'
+  ...
+# Subtest: G1 C-1 SEL03 responsibility + terminal
+ok 45 - G1 C-1 SEL03 responsibility + terminal
+  ---
+  duration_ms: 0.027211
+  type: 'test'
+  ...
+# Subtest: G1 C-1 HASH04 responsibility + terminal
+ok 46 - G1 C-1 HASH04 responsibility + terminal
+  ---
+  duration_ms: 0.031766
+  type: 'test'
+  ...
+# Subtest: G1 C-1 SKILL04 responsibility + terminal
+ok 47 - G1 C-1 SKILL04 responsibility + terminal
+  ---
+  duration_ms: 0.029534
+  type: 'test'
+  ...
+# Subtest: G1 C-1 MERGE05 responsibility + terminal
+ok 48 - G1 C-1 MERGE05 responsibility + terminal
+  ---
+  duration_ms: 0.020971
+  type: 'test'
+  ...
+# Subtest: G1 C-1 CHECK06 responsibility + terminal
+ok 49 - G1 C-1 CHECK06 responsibility + terminal
+  ---
+  duration_ms: 0.019489
+  type: 'test'
+  ...
+# Subtest: G1 C-1 SYS06 responsibility + terminal
+ok 50 - G1 C-1 SYS06 responsibility + terminal
+  ---
+  duration_ms: 0.072317
+  type: 'test'
+  ...
+# Subtest: G1 C-1 ACT07 responsibility + terminal
+ok 51 - G1 C-1 ACT07 responsibility + terminal
+  ---
+  duration_ms: 0.034421
+  type: 'test'
+  ...
+# Subtest: G1 AUTH01 unauthenticated and wrong account
+ok 52 - G1 AUTH01 unauthenticated and wrong account
+  ---
+  duration_ms: 0.51476
+  type: 'test'
+  ...
+# Subtest: G1 F ★5 missing or unapproved GEMINI_MODEL stops before skills
+ok 53 - G1 F ★5 missing or unapproved GEMINI_MODEL stops before skills
+  ---
+  duration_ms: 0.519778
+  type: 'test'
+  ...
+# Subtest: G1 D-1 SHA-256 mismatch blocks model
+ok 54 - G1 D-1 SHA-256 mismatch blocks model
+  ---
+  duration_ms: 0.841634
+  type: 'test'
+  ...
+# Subtest: G1 F-3 semantic fallback can upgrade to danger
+ok 55 - G1 F-3 semantic fallback can upgrade to danger
+  ---
+  duration_ms: 1.141087
+  type: 'test'
+  ...
+# Subtest: G1 C-1 503 shares retry; timeout never exceeds three calls
+ok 56 - G1 C-1 503 shares retry; timeout never exceeds three calls
+  ---
+  duration_ms: 602.39474
+  type: 'test'
+  ...
+# Subtest: G1 \#9 \#10 nonce and browser credentials
+ok 57 - G1 \#9 \#10 nonce and browser credentials
+  ---
+  duration_ms: 1.315605
+  type: 'test'
+  ...
+# Subtest: G1 F-4 health requires authorized GET
+ok 58 - G1 F-4 health requires authorized GET
+  ---
+  duration_ms: 0.300515
+  type: 'test'
+  ...
+# Subtest: G1 F-4 health one database read / valid row
+ok 59 - G1 F-4 health one database read / valid row
+  ---
+  duration_ms: 0.424187
+  type: 'test'
+  ...
+# Subtest: G1 F-4 health one database read / empty
+ok 60 - G1 F-4 health one database read / empty
+  ---
+  duration_ms: 0.262638
+  type: 'test'
+  ...
+# Subtest: G1 F-4 health one database read / wrong identity
+ok 61 - G1 F-4 health one database read / wrong identity
+  ---
+  duration_ms: 0.231371
+  type: 'test'
+  ...
+# Subtest: G1 F-4 health one database read / bad JSON
+ok 62 - G1 F-4 health one database read / bad JSON
+  ---
+  duration_ms: 0.254677
+  type: 'test'
+  ...
+# Subtest: G1 F-4 health one database read / denied
+ok 63 - G1 F-4 health one database read / denied
+  ---
+  duration_ms: 0.161879
+  type: 'test'
+  ...
+# Subtest: G1 F-4 health one database read / timeout
+ok 64 - G1 F-4 health one database read / timeout
+  ---
+  duration_ms: 0.135861
+  type: 'test'
+  ...
+# Subtest: G1 C-1 call budget 3 / 503 then invalid
+ok 65 - G1 C-1 call budget 3 / 503 then invalid
+  ---
+  duration_ms: 603.385889
+  type: 'test'
+  ...
+# Subtest: G1 C-1 call budget 3 / invalid then 503
+ok 66 - G1 C-1 call budget 3 / invalid then 503
+  ---
+  duration_ms: 2.119563
+  type: 'test'
+  ...
+# Subtest: G1 C-1 call budget 3 / invalid twice
+ok 67 - G1 C-1 call budget 3 / invalid twice
+  ---
+  duration_ms: 0.893821
+  type: 'test'
+  ...
+# Subtest: G1-R2 B-1 punctuation local + cloud / 0 Gemini
+ok 68 - G1-R2 B-1 punctuation local + cloud / 0 Gemini
+  ---
+  duration_ms: 4.488494
+  type: 'test'
+  ...
+# Subtest: G1-R2 B-1 simplified local + cloud / 0 Gemini
+ok 69 - G1-R2 B-1 simplified local + cloud / 0 Gemini
+  ---
+  duration_ms: 5.437076
+  type: 'test'
+  ...
+# Subtest: G1-R2 B-1 reviewer local + cloud / 0 Gemini
+ok 70 - G1-R2 B-1 reviewer local + cloud / 0 Gemini
+  ---
+  duration_ms: 9.388084
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1394.572925
