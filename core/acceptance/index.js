@@ -90,8 +90,9 @@ export function reject(x,ids,text,quotes){
     if(observation!==undefined&&typeof observation!=='string')return 'FORMAT';
     const out=[insight,action,observation||''].join(' ');
     if(out.length>302||/保證成功|一定成功|必定成功|一定會成功|https?:\/\//.test(out))return 'CONTENT';
-    if(/\n|第一步|第二步|接著再|然後再|[12][、.]/.test(action))return 'MULTIPLE_ACTIONS';
-    if(observation&&observation.trim()&&!/^[^\n]{1,80}[？?]$/.test(observation.trim()))return 'OBSERVATION';
+    if(/第一步|第二步|接著再|然後再/.test(action))return 'MULTIPLE_ACTIONS';
+    // G4.2: a malformed follow-up question is dropped, not a reason to fail the round.
+    if(observation&&!/^[^\n]{1,80}[？?]$/.test(observation.trim()))x.observation='';
     return '';
   }
 
