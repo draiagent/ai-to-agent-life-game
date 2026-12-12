@@ -1,0 +1,93 @@
+{
+  "commit": "f27a5287b3dab54240afefb3fc66a7c0e6d18d2c",
+  "skills": [
+    {
+      "chapter": 0,
+      "slug": "life-game-agent",
+      "title": "人生遊戲贏家法則Agent",
+      "version": "0.1.0",
+      "source_sha": "3bc8dca61f69314992a9eddfaf16e867fdb49606bb8a3da8e3ff98f43573aa6a",
+      "hash": "cd3e90ec950f28216b51752efabc991b48353aba9e6fa552f15b8edcfe3cbb6f"
+    },
+    {
+      "chapter": 1,
+      "slug": "life-game",
+      "title": "人生是一場遊戲",
+      "version": "0.1.0",
+      "source_sha": "0d5713680b848cf59ea2af20524d585374fc3cee0ecd06ef55e1346ddea56db9",
+      "hash": "04c832c37113b6971fb6b184e095c0abf17b4b97a2d7f34807e04c42fd4914c6"
+    },
+    {
+      "chapter": 2,
+      "slug": "prosperity",
+      "title": "富裕法則",
+      "version": "0.1.0",
+      "source_sha": "93c7edce5f30771cd1859806701fc439cff53ccb53754ef80dca69293f98fef6",
+      "hash": "aa9694daeace328c63a4255e40056b68ac330b272a339792ca974bc60b1d6417"
+    },
+    {
+      "chapter": 3,
+      "slug": "power-of-words",
+      "title": "語言的力量",
+      "version": "0.1.0",
+      "source_sha": "a8db0ea8b3b4d017cac9cff6feb8ecbebdefca2c23df56fc568381e885797ce6",
+      "hash": "e18ed6196c1e3e8c3724a6d1b85750b63311674af6f3559581c553890e4427dc"
+    },
+    {
+      "chapter": 4,
+      "slug": "non-resistance",
+      "title": "不抵抗法則",
+      "version": "0.1.0",
+      "source_sha": "4361afdd763f089058fe9f0fca5306542634cc3bbb19222831841851f4dee77c",
+      "hash": "14279823a8932eb8003f70135433e00403350e2314602e89e6926187e26ccd4d"
+    },
+    {
+      "chapter": 5,
+      "slug": "karma-forgiveness",
+      "title": "因果報應法則與寬恕法則",
+      "version": "0.1.0",
+      "source_sha": "9fb4dd30d6c966c3bb2d75ca7d75356b9327bd1dcc049bb61a71465f4eeb6f72",
+      "hash": "f33c4cdd0bbb8c7fb40302cf9b183f4cdb73d9c6b0645d56d469ca5a2c6c8a6d"
+    },
+    {
+      "chapter": 6,
+      "slug": "release-burden",
+      "title": "拋下重擔",
+      "version": "0.1.0",
+      "source_sha": "ab8b66952d1f075e97dbeea9aeb52b4caeebd8ab5e612b457d558b2159ade52f",
+      "hash": "da2200e4df9386f2aabb12a2b38a73fb7ea0ff9f7351febb1b948d314a7c191e"
+    },
+    {
+      "chapter": 7,
+      "slug": "law-of-love",
+      "title": "愛的法則",
+      "version": "0.1.0",
+      "source_sha": "c673112a08171725318757b2cc50438716023330ec498028439f417e0d82c820",
+      "hash": "6dd0c8c44684b90b543795a49c30f185c8fd78e24ddbd9b4a002f9d56bcdf384"
+    },
+    {
+      "chapter": 8,
+      "slug": "intuition",
+      "title": "遵循直覺的指導",
+      "version": "0.1.0",
+      "source_sha": "d476716232fd3b4d7f1b030f9562bba918f0ecdf5704b52a55b9c5bdfe3fd2a9",
+      "hash": "7dcd9f0851fe03938c0965dd71dceefc00fd27d7e5fbeac25b8971443b5a7029"
+    },
+    {
+      "chapter": 9,
+      "slug": "self-expression",
+      "title": "完美的自我表現",
+      "version": "0.1.0",
+      "source_sha": "e5a1405b996d2d872395d6f74ba98e3718c13bed1bfdfc1e29a4d76735c02fdc",
+      "hash": "8ba2215dfc529985242bc1bf78516f7401448e4fbc07b5a64cafd2d8a0182562"
+    },
+    {
+      "chapter": 10,
+      "slug": "denial-affirmation",
+      "title": "拒絕與認可",
+      "version": "0.1.0",
+      "source_sha": "813a1d5c5f3fbdb782c13ed87c93a79e6ce3bf5e15a93d79357eb27132934ce1",
+      "hash": "944b5157a96d6267a97900d4045734b993c93775832231d40971fbc8c34bf8ba"
+    }
+  ]
+}

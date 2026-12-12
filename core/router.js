@@ -5,7 +5,7 @@ const criteria=[
 function supported(n,a,b){
  if(!a||!b||a.includes(b)||b.includes(a))return false;
  // Extra checks for commonly confused conditions. Uncertain cases may abstain.
- if(n===1)return /又會|再度|重演|也會|一樣|重蹈|還會|再發生|再次|又要/.test(b);
+ if(n===1)return (/反覆|一再|不斷/.test(a)&&/這次|本次|這回/.test(b)&&/一定|恐怕|肯定/.test(b))||/又會|再度|重演|也會|一樣|重蹈|還會|再發生|再次|又要/.test(b);
  if(n===6)return /明|週|星期|點|月|日|午|今晚|小時|分鐘|後天/.test(a)&&
  /約|談|聯絡|確認|問|跟進|處理|追蹤|回覆|回電|見面|討論|開會|寄|查/.test(a)&&! /沒有|還沒|未定/.test(a);
  if(n===9)return /緊張|怕|擔心|發抖|焦慮|腦袋空白|怯場|慌/.test(b);
@@ -49,11 +49,15 @@ export function candidates(skills,text){
 }
 
 const fields={
+  recurrence:[/一再|反覆|重演/,/一再|反覆|每次|重演/],
+  impact:[/影響|耽誤/,/因此|所以|停擺|耽誤|不敢|沒看/],
+  options:[/選項|選擇有哪些/,/選項是|還是|或是/],
+  event:[/哪一次|具體經歷|試了什麼/,/昨天|上次曾|試了[^但卻，。]{2,}/],
   time:[/何時|什麼時候|哪天|幾點|時間|多久|哪一天/,/明早|明晚|明天|後天|今天|今晚|今早|週.|星期.|禮拜.|[一二三四五六七八九十零兩0-9]+(?:點|月|日|號|分鐘|小時)|\d+:\d+|上午|下午|中午/],
-  priority:[/先|優先|哪一/,/優先|先處理|我選|想先|先做|先解決/],
+  priority:[/先|優先|哪一(?!次)/,/優先|先處理|我選|想先|先做|先解決/],
   target:[/誰|對象/,/同事|主管|父母|家人|客戶|朋友|老師|同學/],
   action:[/做什麼|做了什麼|哪個行動|哪件事|原行動|什麼事/,/已經|做了|原行動|回電|聯絡|寫下/],
-  goal:[/目標|希望|想要|改善/,/希望|目標|想要|想改善/]
+  goal:[/目標|希望|想要|改善|想改變/,/希望|目標|想要|想改善/]
 };
 export function questionIssue(x,text,previous=''){
   const q=x.question, key=x.kind==='choice'?'priority':x.field;

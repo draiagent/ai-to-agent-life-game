@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/agent.js": {"maxDuration": 50},
+    "api/cron.js": {"maxDuration": 30},
+    "api/health.js": {"maxDuration": 10}
+  },
+  "crons": [{"path": "/api/cron", "schedule": "0 1 * * *"}]
+}

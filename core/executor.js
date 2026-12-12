@@ -1,3 +1,4 @@
+import {claim,revision,withLease} from './requests.js';
 import { boundary, checkBoundary } from './boundary.js';
 import { approvedModel } from './model.js';
 import { errorRecord } from './errors.js';
@@ -22,7 +23,7 @@ export async function run(body,auth,key,uid,gemini){
   check(body&&['verify','coach'].includes(body.mode),'BAD_MODE',400);
   if(body.mode==='verify'){
     await load([0]);
-    return {kind:'verified',calls:0};
+    return {kind:'verified',calls:0,owner:uid,version:revision()};
   }
   check(typeof body.text==='string' && body.text.trim(),'BAD_INPUT',400);
   const text=body.text;
@@ -30,10 +31,18 @@ export async function run(body,auth,key,uid,gemini){
   if(hardStop)return {...hardStop,calls:0};
   check(body.text.length<=600,'BAD_INPUT',400);
 
+  await claim(uid,body);
+  const version=revision();
+  if(body.cache&&version&&body.cache.version===version&&!body.previous&&!body.report&&!/補充|更正/.test(text)){
+    const ids=body.cache.ids;
+    check(Array.isArray(ids)&&ids.length>0&&ids.length<=10&&ids.every(x=>Number.isInteger(x)&&x>=1&&x<=10),'CACHE_IDS',400);
+    await load([0,...new Set(ids)]);
+    return {kind:'cached',calls:0,owner:uid,version};
+  }
   const progress=reportProgress(body,uid);
   if(progress)return progress;
   check(body.previous===undefined||(typeof body.previous==='string'&&body.previous.length<=600),'BAD_INPUT',400);
-  const result=await execute({text,previous:body.previous||'',load,uid,gemini,deadline});
+  const result=await withLease(uid,body.requestId,()=>execute({text,previous:body.previous||'',load,uid,gemini,deadline}));
   if(['answer','ask','choice','handoff'].includes(result.kind)){
     try{
       if(Date.now()>=deadline)throw new Error('expired');
@@ -44,7 +53,7 @@ export async function run(body,auth,key,uid,gemini){
         ...errorRecord(denied?'AUTH01':'SYS06'),message:'請重新驗證身分。'};
     }
   }
-  return result;
+  return result.kind==='answer'?{...result,version,owner:uid}:result;
 }
 
 async function execute({text,previous,load,uid,gemini,deadline}){
@@ -102,7 +111,7 @@ async function execute({text,previous,load,uid,gemini,deadline}){
     const routing=dispatcher.split('## 4 ')[0]+
       '\n逐章語意判斷，不靠字詞排序。select 必須恰一 main，aux 需獨立新增作用，exclude 列排除原因。逐項 chapter、role、quote、second（兩段互不重疊的本輪原話）、limit 限制、effect 作用或排除理由。'+
       criteria.map((v,i)=>i+v).join('；')+
-      '。無匹配、不可行 stop，危險 danger，純問答編輯 handoff。僅缺決策必要欄位才 ask；本人取捨 choice。先核對前文與最新更正，確認確缺才設 missing=true，field 用 time、priority、target、action、goal，question 只問該項。';
+      '。無匹配、不可行 stop，危險 danger，純問答編輯 handoff。僅缺決策必要欄位才 ask；本人取捨 choice。先核對前文與最新更正，確認確缺才設 missing=true，field 用 time、priority、target、action、goal、recurrence、impact、options、event，question 只問該項。';
     for(;;){
       route=await ask('ROUTE',routing+repair,routeSchema,300);
       const early=gate(route,'ROUTE');
