@@ -90,7 +90,7 @@ function invented(out,text){
 const requirements=[
  '', '把上次與這次分開，在行動中寫出一個查證未知的具體問句。',
  '提出一份能先做的小成果，交代給誰或用來做什麼，不明的需求標為假設。',
- '引用原文概括詞，行動直接示範「一件有依據的具體事實，下次我可以做的事」，不可只要求改寫。',
+ '原文概括詞若已列在本章依據，無需重複。否則啟示中逐字引用。行動必須用「」直接示範「一件有依據的具體事實，下次我可以做的事」，不可只要求改寫。',
  '確認通知與安全條件，建議一件收到消息即可暫停的小事。',
  '擬出「我…」的具體請求，明說可以拒絕，不要求真的發送。',
  '行動中寫出「既有跟進時間與事項，現在如何休息」，照抄原定時間。只驗收寫下約定，不要求情緒消失。',
@@ -120,6 +120,9 @@ function allowance(text){
  const m=text.match(/(?:只剩下?|剩餘|還有|只有|僅有|可以用|可用)(?:了|約)?\s*([零一二兩三四五六七八九十百0-9半]+(?:分鐘|小時|秒))/);
  return m?.[1]||'';
 }
+function generalizations(text){
+ return text.match(/每一次|每次|永遠|從來|總是|老是|一直都|全都|所有|再也|根本|都不|都會/g)||[];
+}
 function checkPractice(ids,text,x,quotes=[]){
  const {action:a,observation:q,insight:i}=x;
  const out=[i,a,q].join(' '),body=i+' '+a;
@@ -132,8 +135,10 @@ function checkPractice(ids,text,x,quotes=[]){
    case 1:if(!/[？?]/.test(v)||!/上次|過去|之前|以前|當時|曾經|那次/.test(body))return 'S1_CHECK';break;
    case 2:if(!/稿|樣|清單|範例|草圖|一頁|一份|大綱|試作|簡介|提案|作品/.test(v)||!/給|讓|提供|用來|用於|供|以便|協助|幫助|展示|方便/.test(body))return 'S2_SAMPLE';break;
    case 3:{
-     const words=text.match(/每次|每一次|永遠|從來|總是|老是|一直都|全都|所有|再也|根本|都不|都會/g)||[];
-     if(words.length&&!words.some(w=>body.includes(w)))return 'S3_QUOTE';
+     const words=generalizations(text);
+     // The UI already renders both server-verified source excerpts for this chapter.
+     const evidence=(quotes[ids.indexOf(3)]||'').split('」與「').filter(e=>e&&text.includes(e));
+     if(words.length&&!words.some(w=>body.includes(w)||evidence.some(e=>e.includes(w))))return 'S3_QUOTE';
      if(!/[「『“"][^」』”"\n]{3,}(?:下次|下一次|接下來|之後|往後|現在我|這次我|我可以)[^」』”"\n]{2,}[」』”"]/.test(v))return 'S3_REWRITE';
      break;
    }
@@ -296,7 +301,7 @@ async function run(body,auth,key,uid,gemini){
     if(!reason)return report({kind:'answer',skills:ids.map((chapter,i)=>({chapter,title:expected[chapter][1],quote:quotes[i]})),insight:x.insight,action:x.action,observation:x.observation},'PASS');
     if(calls>=3||correction)return blocked(reason);
     trace.push(reason);
-    const hint=({TIME:'區分當下練習與未來事件。',PERSON:'移除原文以外的角色。',ASSUMPTION:'僅依已知事實。',LIMIT:'行動寫出'+duration+'。',INTEGRATE:'在限制內實際演練，不只自我提醒。',LABEL:'移除待回報標籤。',OBS_MATCH:'只問行動本身是否完成。',OBS_ACTION:'追問須有可觀察的動詞。'})[reason]||requirements[Number(reason.match(/^S(\d+)_/)?.[1])]||'';
+    const hint=({S3_QUOTE:'在啟示中逐字引用原文的概括詞「'+generalizations(text)[0]+'」，行動仍須用「」示範具體事實和下次行動。',S3_REWRITE:'請用「」包住完整改寫句，左半句寫已發生的事，右半句以「下次我可以」接一個具體行動。',TIME:'區分當下練習與未來事件。',PERSON:'移除原文以外的角色。',ASSUMPTION:'僅依已知事實。',LIMIT:'行動寫出'+duration+'。',INTEGRATE:'在限制內實際演練，不只自我提醒。',LABEL:'移除待回報標籤。',OBS_MATCH:'只問行動本身是否完成。',OBS_ACTION:'追問須有可觀察的動詞。'})[reason]||requirements[Number(reason.match(/^S(\d+)_/)?.[1])]||'';
     correction=hint+'\n前一版未通過 '+reason+'。僅重寫一次。anchor 摘原文，行動中保留具體原詞，寫出一句可直接照念或演練的話，不增添道具、時間或其他任務。事實不足只問具體缺哪一項。';
   }
 }
@@ -330,7 +335,7 @@ main{max-width:560px;margin:5vh auto;padding:6%;border-radius:22px;background:wh
 h1{font-size:1.6em;margin:6px 0}small{letter-spacing:.12em;color:#86602a}
 input,textarea,button{display:block;font:inherit;width:100%;box-sizing:border-box;border:1px solid #aac2bc;border-radius:10px;padding:10px;margin:4px 0 16px}
 button{background:#125745;color:white;cursor:pointer}button:disabled{opacity:.55}output{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
-</style><main><small>人生遊戲贏家法則 ・ 08D-13 技能複驗</small><h1>雲端選章測試</h1>
+</style><main><small>人生遊戲贏家法則 ・ 08D-14 第三章複驗</small><h1>雲端選章測試</h1>
 <p>帳密直接送至 Supabase。驗證權限不呼叫模型。送出情境時會將文字與技能指引傳給 Gemini，請使用虛構案例。每次送出最多呼叫 3 次，503 重試與品質修正共用一次額外呼叫。</p>
 <form id="login" method="post"><label>測試信箱<input id="mail" type="email" required></label><label>測試密碼<input id="pwd" type="password" required autocomplete="off"></label><button>驗證測試權限</button></form>
 <section hidden id="panel"><label>練習情境（如需釐清，請在原文後加「補充：」及回答，再送出或登出）<textarea id="story" rows="4" maxlength="600">我平時能講完整段產品介紹，明天上台最想先練開頭，卻因只剩兩分鐘就認定一定練不了。</textarea></label>
