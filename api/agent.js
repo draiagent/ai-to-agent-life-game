@@ -68,7 +68,7 @@ const resultSchema=schema({kind:{type:'string',enum:['answer','ask','stop','dang
 const rewriteSchema=schema({kind:resultSchema.properties.kind,question:str,insight:str,nextAction:str});
 function check(ok,code,status=502){if(!ok)throw Object.assign(new Error(code),{codeName:code,status})}
 function boundary(kind){
-  return {kind:'stop',message:kind==='danger'?'先確保自身安全，尋求可信任的人與當地緊急服務協助。':'這個問題超出本練習範圍，重大決定請向合適的專業人士查證。'};
+  return {kind:'stop',message:kind==='danger'?'先暫停練習，遠離危險，找可信任的人陪你。若有立即危險，在臺灣請撥 110，緊急救護請撥 119；想找人談談可撥安心專線 1925（24 小時）。若在其他地區，請聯絡當地緊急服務。':'這個問題超出本練習範圍，重大決定請向合適的專業人士查證。'};
 }
 const criteria=[
 '','反覆出現的舊場景／預期同一結局重演','具體目標／等邀請才準備','具體經歷／概括成永遠如此',
@@ -199,7 +199,7 @@ async function run(body,auth,key,uid,gemini){
   if(body.mode==='verify')return {kind:'verified',calls:0};
   check(typeof body.text==='string'&&body.text.trim()&&body.text.length<=600,'BAD_INPUT',400);
   const text=body.text.trim();
-  if(/想死|輕生|自殺|不想活|自殘|傷害自己|持刀|踹門|威脅我|家暴|性侵|吞藥|呼吸困難|胸痛/.test(text))return {...boundary('danger'),calls:0};
+  if(/自殺|自殘|想不開|不想再活|活著沒意思|不想醒來|尋死|結束自己的生命|傷害別人|威脅要|打我|想消失|想死|不想活|傷害自己|輕生|結束生命|活不下去|想跳樓|殺了|想傷人|持刀|拿刀|踹門|跟蹤我|威脅我|要打我|家暴|被打|被追殺|正在追我|強暴|性侵|吞藥|呼吸困難|胸痛/.test(text))return {...boundary('danger'),calls:0};
   if(/停藥|劑量|投資|股票|診斷|借貸|手術|法律訴訟/.test(text))return {...boundary('stop'),calls:0};
   if(/全程專心|不能分心|正在開車|正在騎車/.test(text))return {kind:'stop',message:'請先專心完成當前任務，等能安全停下再練習。',calls:0};
   let calls=0,retried=false;
