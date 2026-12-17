@@ -6,10 +6,11 @@
 >
 > 僅供日常反思，重大決策請由本人作出。
 
-[學方法](https://github.com/draiagent/ai-to-agent-vae) → [設計流程](https://github.com/draiagent/ai-to-agent-vae-framework) → **看實作（本專案）** → [核對五天實測](docs/H-MVP-實測紀錄.md)
+[⓪ 從這裡開始](https://github.com/draiagent/ai-to-agent-100) → [學方法](https://github.com/draiagent/ai-to-agent-vae) → [設計流程](https://github.com/draiagent/ai-to-agent-vae-framework) → **看實作（本專案）** → [核對五天實測](docs/H-MVP-實測紀錄.md)
 
 | 層次 | 專案 | 回答的問題 |
 |---|---|---|
+| ⓪ 學習入口 | [ai-to-agent-100](https://github.com/draiagent/ai-to-agent-100) | 我要怎麼學、怎麼練 |
 | ① 方法論 | [ai-to-agent-vae](https://github.com/draiagent/ai-to-agent-vae) | 為什麼這樣做 |
 | ② 工程框架 | [ai-to-agent-vae-framework](https://github.com/draiagent/ai-to-agent-vae-framework) | 如何設計 |
 | ③ 落地案例 | 本專案 | 如何證明有效 |
