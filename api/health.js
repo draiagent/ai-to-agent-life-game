@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     return res.status(401).end();
   }
   const key = env.SUPABASE_PUBLISHABLE_KEY?.trim();
-  // Dedicated read-only identity, never a user session or service-role key.
+  // Intended: a dedicated read-only identity. MVP temporarily shares the service-role key; replace after the observation period (see README).
   const token = env.SUPABASE_HEALTH_TOKEN?.trim();
   if (env.SUPABASE_URL?.trim().replace(/\/$/, '') !== origin ||
       !/^sb_publishable_[\w-]+$/.test(key || '') || !token) return unavailable();
